@@ -36,6 +36,12 @@ To try it on your own PC, open `index.html`. It needs a browser with WebGL 2, wh
 
 Menu > **Open the level editor**, or write the file by hand. See [world/HOWTO.md](world/HOWTO.md).
 
+## More
+
+- **[kybamboo.github.io](https://kybamboo.github.io/)**: more games and programs
+- **[TarazedCad.com](https://TarazedCad.com/)**: free and easy CAD in your browser
+- **[Buy me a coffee](https://buymeacoffee.com/kybamboo)** if you had fun
+
 ## License
 
-MIT
+[MIT](LICENSE). Copyright (c) 2026 Kyle Tucker.
