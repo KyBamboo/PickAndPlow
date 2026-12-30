@@ -8,8 +8,8 @@ import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = path.join(root, 'world');
-const KIND = { T: 'tree:elm', P: 'tree:pine', O: 'tree:oak', W: 'tree:willow', M: 'tree:maple', C: 'tree:cherry', A: 'tree:palm', B: 'tree:bluegum', 1: 'rock:copper', 2: 'rock:tin', 3: 'rock:iron', 4: 'rock:coal', 5: 'rock:silver', 6: 'rock:gold', 7: 'rock:cobalt', 8: 'rock:titanium', 9: 'rock:tungsten', 0: 'rock:starmetal', G: 'rock:gem', S: 'rock:stone', a: 'rock:salt', j: 'rock:jade', o: 'rock:obsidian', n: 'rock:sunstone', x: 'rock:meteor', b: 'forage:berries', u: 'forage:mushrooms', y: 'forage:flowers', h: 'forage:shells', $: 'dig:relic', '%': 'fish:', ',': 'lawn' };
-const letters = new Set('.;,:#+srf~=wmLTPOWMCAB1234567890GSajonxbuyh$^FHK%i');
+const KIND = { T: 'tree:elm', P: 'tree:pine', O: 'tree:oak', W: 'tree:willow', M: 'tree:maple', C: 'tree:cherry', A: 'tree:palm', B: 'tree:bluegum', D: 'tree:goldleaf', 1: 'rock:copper', 2: 'rock:tin', 3: 'rock:iron', 4: 'rock:coal', 5: 'rock:silver', 6: 'rock:gold', 7: 'rock:cobalt', 8: 'rock:titanium', 9: 'rock:tungsten', 0: 'rock:starmetal', G: 'rock:gem', S: 'rock:stone', a: 'rock:salt', j: 'rock:jade', o: 'rock:obsidian', n: 'rock:sunstone', x: 'rock:meteor', b: 'forage:berries', u: 'forage:mushrooms', y: 'forage:flowers', h: 'forage:shells', $: 'dig:relic', '%': 'fish:', ',': 'lawn' };
+const letters = new Set('.;,:#+srf~=wmLTPOWMCABD1234567890GSajonxbuyh$^FHK%i');
 let old = {}; try { vm.runInNewContext(fs.readFileSync(path.join(dir, 'index.js'), 'utf8'), { WORLD: w => { old = w.regions; } }); } catch { }
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const stamp = f => { try { const t = execSync(`git log -1 --format=%ct -- "world/${f}"`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (t) return +t; } catch { } return Math.floor(fs.statSync(path.join(dir, f)).mtimeMs / 1000); };

@@ -12,17 +12,17 @@ REGION('1,0', {
     "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
     "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
     "rrrrr...bP.....PP.PP.....P...........P.P........",
-    "rrrr.....b.....Pu.u.......b...........PP...O.P..",
+    "rrrr.....b.....Pu.u.......b...........PP...O.D..",
     "~rrP.............PT.......u.T....b.bPyP..u..O...",
-    "~~~P..O.......OyPP.......yO.P.....bPuPu...P.....",
+    "~~~D..O.......OyPP.......yO.P.....bPuPu...P.....",
     "~~~~.P...P.T.....OPOP...OPPP.y...........yTP....",
     "~~~~~O.....P.u..TP..PP......OP....T.......OP.P..",
     "~~~~~~.O.PPP..O...P.PP..u...O.............P.PT.u",
-    "~~~~~~.P.O.....PPTO.P...T....y................P.",
+    "~~~~~~.P.O.....PPTO.D...T....y................P.",
     "~~~~~~~..Ob....PTPP.b...::................u.P..P",
     "^~~~~~~....P....P.P.....::P..PP..........T;..PPP",
     "r^~~~~~~.......u...TP...::....O.......::.;;uT.PO",
-    "r^~~~~~~OP.P..b.........::......P.P.P.::..;....O",
+    "r^~~~~~~OP.D..b.........::......P.P.P.::..;....O",
     "rr.%~~~~~P.uPP...P...O..::OyP.u.T.O...::.....P..",
     "r..~~~~~~..b.....O.b...P::........P...::O......b",
     "r...~~~~~.Py....yPP.....::O.......;;;;::........",
@@ -35,8 +35,8 @@ REGION('1,0', {
     "^rPPP%~%~~~...T..:::::::::::::::::::::::O......;",
     "r::::=======::::::::::::::::::::::::::::::::::::",
     "::::::======::::::...;;;O::yT...;;u;O;::::::::::",
-    "::r.Tb~~~~~~.T.b.PP..;;PP::P;P....PO;...P..P...;",
-    "rrrPP.~~~~~~.POy.....yPPP::uOPP..P..TyTT.P..P..;",
+    "::r.Tb~~~~~~.T.b.PP..;;PP::P;D....PO;...P..P...;",
+    "rrrPD.~~~~~~.POy.....yPPP::uOPP..P..TyTT.P..P..;",
     "rjrj..%~~~~~..b.P.P.P.;OP::..O.O..P.PP..PPP....;",
     "^r....~~~~~~%;.POP.O..;;:::b.PFFFFFFFFFFFFF....;",
     "r^....~~~~~~~P;......O;;::;bObF...........F....;",
@@ -46,14 +46,14 @@ REGION('1,0', {
     "rr...P.~~~~~~;T;;P;.POPP::.bP.F:::::::::::F..P;;",
     "rry.j.P~~~~~~.;P;TbPPP..::...OFffff::fffffF.yPMC",
     "rr.P...~~~~~~P;;OP;PP..O::....Fffff::fffffFPP;;;",
-    "rjb.jP.~~~~~~.P;;;Pb..y:::.O..Fffff::fffffF..P;;",
+    "rjb.jP.~~~~~~.P;;;Db..y:::.O..Fffff::fffffF..P;;",
     "rr.....O~~~~~~PO..P....::..T.PFffff::fffffF.b.;;",
-    "r.jP.PP.~~~~~~P.OPT....::.....Fffff::fffffF..P.M",
+    "r.jD.PP.~~~~~~P.OPT....::.....Fffff::fffffF..P.M",
     "r.....P.~~~~~~..OPP...b::...P.F....::.....FP.PT.",
     "...j.bP.~~~~~~.OPO.P.PT::.P...FFFFF::FFFFFF.PTuP",
     "....PP.T~~~~~%.PPP.b...::::::::::::::..OP;;;..TO",
     "........%~~~~%...O.....::::::::::::::..;;;PPPPPu",
-    "......P%~~~~~~.P...P.T.::.P.P.POO...P...;;;;...P",
+    "......P%~~~~~~.P...D.T.::.P.P.POO...P...;;;;...P",
     "P....P.~~~~~~~.........::PPP....OO......;;;;;...",
     ";;;...T~~~~~~~...O..u..::.PPTbub...b.O.;;T;;;y..",
     ";;;OP;;~~~~~~~.........::...PP.P...PP..;;;;;;;;;"
@@ -69,6 +69,6 @@ REGION('1,0', {
     {"t":"npc","id":"wren","n":"Wren","x":31,"y":22,"look":{"seed":31,"pants":"#3f4a5a","skin":"#c98d5e","hair":"#4a2f1a","shirt":"#1f7a4d","trim":"#e8c890","hat":["beanie","#ff7f5c","#fff"]},"say":["Plank it before you sell it. Nearly double.","Listen. That whistling is the pines. Probably."],"missions":["lumber"],"shop":"timber","opts":[["Which trees are worth it?","Oak, then maple. Cherry when you can. The bluegums out at Gantry Point are the best of all."]]}
   ],
   missions: [
-    {"id":"lumber","name":"Green lumber","giver":"wren","time":"40 minutes","intro":"Storm took the footbridge. I can rebuild it if you can cut it.","steps":[{"do":"gain","what":"pine_log","n":40,"say":"Cut 40 pine logs (Woodcutting level 8).","at":"1,0"},{"do":"make","what":"pine_plank","n":40,"say":"Saw 40 pine planks at a workbench.","at":"1,0,35,19"},{"do":"bring","what":"pine_plank","n":40,"say":"Bring the planks to Wren.","thanks":"Straight and dry. The bridge will outlive us both."},{"do":"gain","what":"oak_log","n":60,"say":"Now cut 60 oak logs for the beams (level 15).","at":"1,0"}],"reward":{"coins":1600,"xp":{"wood":3000,"craft":1500},"items":{"steel_axe":1}}}
+    {"id":"lumber","name":"Green lumber","giver":"wren","time":"40 minutes","intro":"Storm took the footbridge. I can rebuild it if you can cut it.","steps":[{"do":"gain","what":"pine_log","n":40,"say":"Cut 40 pine logs (Woodcutting level 8, bronze axe).","at":"1,0"},{"do":"make","what":"pine_plank","n":40,"say":"Saw 40 pine planks at a workbench.","at":"1,0,35,19"},{"do":"bring","what":"pine_plank","n":40,"say":"Bring the planks to Wren.","thanks":"Straight and dry. The bridge will outlive us both."},{"do":"gain","what":"oak_log","n":60,"say":"Now cut 60 oak logs for the beams (level 15).","at":"1,0"}],"reward":{"coins":6000,"xp":{"wood":3000,"craft":1500}}}
   ]
 });

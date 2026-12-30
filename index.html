@@ -70,6 +70,7 @@ small{font-size:13px;color:var(--soft);font-weight:700}
 .belt{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--tile);border-radius:14px;padding:6px;margin-bottom:10px}.belt span,.belt button{display:grid;justify-items:center;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}.belt button{background:#fff;border-radius:10px;box-shadow:0 0 0 2px var(--leaf,#cfe6b8)}.cost{white-space:nowrap}small.ok{color:#1f7a3f;font-weight:800}.belt img{width:32px;height:32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}.grid.sm{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
 .slot{position:relative;aspect-ratio:1;border-radius:12px;background:var(--tile);display:grid;place-items:center}.slot.e{background:#f3f9ee}.slot img{width:74%;height:74%}.slot em{position:absolute;right:4px;bottom:1px;font:900 13px/1.3 Nunito,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff}.slot.sel{box-shadow:inset 0 0 0 3px var(--leaf)}.slot.un img{filter:brightness(0);opacity:.16}
+#pback{display:flex;justify-content:flex-end;padding:8px 12px 10px;background:#fff;border-top:2px solid var(--line)}#pback:empty{display:none}#pback .b{background:var(--leaf);border-color:var(--leaf);color:#fff;min-height:46px;padding:0 18px 0 14px;display:flex;align-items:center;gap:8px;font-size:16px}#pback i{width:0;height:0;border:7px solid transparent;border-right:10px solid #fff;border-left:0}.tabs.six{gap:4px}.tabs.six .b{padding:0 2px;font-size:13px;min-width:0}
 #pfoot:empty{display:none}#pfoot{border-top:2px solid var(--line);padding:10px 14px;background:#fff}.foot{display:flex;gap:10px;align-items:center}.foot img{width:44px;height:44px}.foot>div{flex:1;display:grid}
 .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid #eaf4e2}.row>img,.row>canvas{width:42px;height:42px;flex:none}.row>div{flex:1;display:grid}.row>span{display:flex;gap:5px;flex:none;align-items:center}.row .b{padding:8px 11px}.row.dim{opacity:.62}.no{color:var(--barn)}.lvl{width:42px;text-align:center;flex:none;font:400 17px "Lilita One",Nunito,sans-serif}
 .pips{display:flex;gap:3px;margin-top:3px}.pips i{height:7px;flex:1;max-width:22px;border-radius:3px;background:#17443a26}.pips i.on{background:var(--leaf)}
@@ -116,7 +117,7 @@ input:not([type=checkbox]):not([type=range]):not([type=file]),textarea{font:700 
 </div>
 <div id="stick" hidden><i></i></div>
 <div id="ctx" hidden></div>
-<section id="panel" aria-label="Panel"><header><h2 id="ptitle"></h2><span id="pcoins"></span><button id="px" data-a="close" aria-label="Close">X</button></header><div id="pbody"></div><div id="pfoot"></div></section>
+<section id="panel" aria-label="Panel"><header><h2 id="ptitle"></h2><span id="pcoins"></span><button id="px" data-a="close" aria-label="Close">X</button></header><div id="pbody"></div><div id="pfoot"></div><div id="pback"></div></section>
 <div id="title">
   <h1>Pick &<br>Plow</h1>
   <div class="box" id="home">
@@ -143,7 +144,7 @@ input:not([type=checkbox]):not([type=range]):not([type=file]),textarea{font:700 
    1. DATA — skills, items, crops, recipes, upgrades, shops
    Everything here is a plain table. Add a row, get a feature.
    ============================================================ */
-const TITLE = 'Pick & Plow', VERSION = '0.3.1', SAVE_KEY = 'pickandplow.save';
+const TITLE = 'Pick & Plow', VERSION = '0.4.0', SAVE_KEY = 'pickandplow.save';
 
 const SKILLS = {
   mining:   ['Mining',      '#8a8f9c', 'pickaxe'],
@@ -196,22 +197,33 @@ for (const [id, lv, xp, v, need] of BARS) { item(id + '_bar', id[0].toUpperCase(
 // tools: eight tiers of six tools. One of each goes on your tool belt.
 const TIERS = [['worn', 'Worn', 1, '#a58a63', '#d6bf98', 0], ['bronze', 'Bronze', 1, ...BARC.bronze, 60], ['iron', 'Iron', 10, ...BARC.iron, 220], ['steel', 'Steel', 20, ...BARC.steel, 900], ['cobalt', 'Cobalt', 40, ...BARC.cobalt, 4200], ['titanium', 'Titanium', 55, ...BARC.titanium, 11000], ['tungsten', 'Tungsten', 70, ...BARC.tungsten, 26000], ['starmetal', 'Starmetal', 85, ...BARC.starmetal, 70000]];
 const TOOLS = { pickaxe: ['Pickaxe', 'mining'], axe: ['Axe', 'wood'], rod: ['Fishing rod', 'fishing'], hoe: ['Hoe', 'farming'], can: ['Watering can', 'farming'], sickle: ['Sickle', 'farming'] };
-/* pickaxes are their own ladder: a worn one to start, then six levels. Each level opens harder rock,
-   swings faster and doubles more ore. [tier name, price, what the anvil needs instead of coins] */
-const PICKS = [['worn', 0], ['bronze', 1500, { bronze_bar: 40, elm_log: 10 }], ['iron', 12000, { iron_bar: 150, rock_salt: 60, elm_log: 10 }], ['steel', 60000, { steel_bar: 300, silver_bar: 100, oak_log: 20 }], ['cobalt', 250000, { cobalt_bar: 400, jade: 250, maple_log: 30 }], ['titanium', 1000000, { titanium_bar: 900, obsidian: 500, cherry_log: 40 }], ['starmetal', 5000000, { starmetal_bar: 1800, sunstone: 1000, bluegum_log: 50 }]]
-  .map(([id, price, need], n) => { const t = TIERS.find(t => t[0] === id); return { n, id, price, need, name: t[1] + ' pickaxe', lv: t[2], icon: [n ? 'pick' + n : 'pickaxe', t[3], t[4]] }; });
+/* Every tool climbs the same ladder: a worn one to start, then six levels that cost far more each time.
+   Pickaxes, axes and rods open harder rock, trees and fish. Hoes, cans and sickles work more tiles at once.
+   Prices are per level. FORGE is what the anvil wants for a pickaxe; the other tools need less, in step with their price. */
+const LADDER = [0, 1, 2, 3, 4, 5, 7].map(i => TIERS[i]);
+const PRICE = {
+  pickaxe: [0, 1500, 12000, 60000, 250000, 1000000, 5000000],
+  axe:     [0, 1200, 10000, 50000, 200000, 800000, 4000000],
+  rod:     [0, 1000, 8000, 40000, 170000, 700000, 3500000],
+  hoe:     [0, 900, 7000, 35000, 150000, 600000, 3000000],
+  sickle:  [0, 800, 6000, 30000, 130000, 500000, 2500000],
+  can:     [0, 600, 5000, 25000, 100000, 400000, 2000000],
+};
+const FORGE = [null, [40, 'elm_log', 10], [150, 'elm_log', 10, 'rock_salt', 60], [300, 'oak_log', 20, 'silver_bar', 100], [400, 'maple_log', 30, 'jade', 250], [900, 'cherry_log', 40, 'obsidian', 500], [1800, 'bluegum_log', 50, 'sunstone', 1000]];
+const LV = {};                                                        // LV.rod[3] = the steel fishing rod
+for (const k in TOOLS) LV[k] = LADDER.map(([id, tn, lv, c, h], n) => {
+  const price = PRICE[k][n], cut = n ? price / PRICE.pickaxe[n] : 0, part = q => Math.max(5, Math.round(q * cut / 5) * 5), f = FORGE[n], need = n ? { [id + '_bar']: part(f[0]), [f[1]]: f[2] * (k === 'rod' ? 3 : 1) } : null; if (n && f[3]) need[f[3]] = part(f[4]);
+  return { n, id, item: id + '_' + k, price, need, name: tn + ' ' + TOOLS[k][0].toLowerCase(), lv, icon: [k === 'pickaxe' && n ? 'pick' + n : k, c, h] };
+});
+const PICKS = LV.pickaxe;
 const PICKFOR = { copper: 0, tin: 0, stone: 0, salt: 1, gem: 1, iron: 1, coal: 2, silver: 2, jade: 3, gold: 3, cobalt: 3, obsidian: 4, titanium: 4, sunstone: 5, tungsten: 5, starmetal: 5, meteor: 6 }; // all 17 rocks
 const pickGap = n => 1.15 - n * .1, pickTwo = n => n * .07;           // seconds a swing, chance of double ore
 const rockLv = id => id === 'gem' ? 8 : ORE[id].lv, rockName = id => id === 'gem' ? 'Gem rock' : I[ORE[id].item].n;
 const ROCKS = Object.keys(PICKFOR).sort((a, b) => rockLv(a) - rockLv(b));
-for (const p of PICKS) { item(p.id + '_pickaxe', p.name, Math.max(2, p.price * .8), 'Tools', p.icon, { tool: 'pickaxe', tier: p.n, sk: 'mining', lv: p.lv }); if (p.n) rec('anvil', p.id + '_pickaxe', 1, p.need, 'smithing', p.lv, Math.round(p.lv * p.need[p.id + '_bar'] / 3) + 60); }
-const toolOf = (k, n) => k === 'pickaxe' ? PICKS[n].id : TIERS[n][0];
+for (const k in LV) for (const t of LV[k]) { item(t.item, t.name, Math.max(2, t.price * .8), 'Tools', t.icon, { tool: k, tier: t.n, sk: TOOLS[k][1], lv: t.lv }); if (t.n) rec('anvil', t.item, 1, t.need, 'smithing', t.lv, Math.round(t.lv * t.need[t.id + '_bar'] / 3) + 60); }
+const reach = n => [1, 2, 3, 4, 5, 6, 8][n], soilGap = (job, n) => (job === 'harvest' ? .45 : .55) - n * .035, canCut = n => .25 + n * .04, moreCrop = n => n * .35; // hoe, can and sickle: tiles at once, seconds a swing, growing time saved, extra crops
+const SOILTOOL = { till: 'hoe', sow: 'hoe', water: 'can', harvest: 'sickle' };
 TIERS.forEach(([t, tn, lv, c, h, v], ti) => {
-  for (const [k, [kn, sk]] of Object.entries(TOOLS)) {
-    if (k === 'pickaxe') continue;
-    item(t + '_' + k, tn + ' ' + kn.toLowerCase(), Math.max(2, v), 'Tools', [k, c, h], { tool: k, tier: ti, sk, lv });
-    if (ti) rec('anvil', t + '_' + k, 1, k === 'rod' ? { [t + '_bar']: 2, elm_log: 1 } : { [t + '_bar']: 3, elm_log: 1 }, 'smithing', lv, 40 + lv * 5);
-  }
   if (ti) for (const [p, pn, bars, n, m] of [['nails', 'nails', 1, 10, .13], ['gear', 'gear', 1, 1, 1.35], ['plate', 'plate', 2, 1, 2.7]]) {
     const bv = I[t + '_bar'].v;
     item(t + '_' + p, tn + ' ' + pn, Math.max(1, Math.round(bv * m)), 'Parts', [p, c, h]);
@@ -234,7 +246,8 @@ for (const [g, lv, v, c] of GEMS) {
 }
 
 // trees: id, name, level, xp, log value, canopy colour, canopy highlight, trunk
-const TREES = [['elm', 'Elm', 1, 14, 5, '#4fae3a', '#86d655'], ['pine', 'Pine', 8, 24, 10, '#1f7a4d', '#3fae6d'], ['oak', 'Oak', 15, 36, 18, '#6b9a22', '#a9cf3f'], ['willow', 'Willow', 25, 50, 30, '#8fc24a', '#cfe97f'], ['maple', 'Maple', 38, 72, 52, '#e8582c', '#ffa04a'], ['cherry', 'Cherry', 50, 96, 85, '#f27fb2', '#ffc4de'], ['palm', 'Palm', 32, 60, 40, '#2fae5e', '#7fe08a'], ['bluegum', 'Bluegum', 68, 140, 150, '#2f9fb8', '#83e0e8']];
+const TREES = [['elm', 'Elm', 1, 14, 5, '#4fae3a', '#86d655'], ['pine', 'Pine', 8, 24, 10, '#1f7a4d', '#3fae6d'], ['oak', 'Oak', 15, 36, 18, '#6b9a22', '#a9cf3f'], ['willow', 'Willow', 25, 50, 30, '#8fc24a', '#cfe97f'], ['maple', 'Maple', 38, 72, 52, '#e8582c', '#ffa04a'], ['cherry', 'Cherry', 50, 96, 85, '#f27fb2', '#ffc4de'], ['palm', 'Palm', 32, 60, 40, '#2fae5e', '#7fe08a'], ['bluegum', 'Bluegum', 68, 140, 150, '#2f9fb8', '#83e0e8'], ['goldleaf', 'Goldleaf', 86, 200, 300, '#ffbe1a', '#fff2a6']];
+const AXEFOR = { elm: 0, pine: 1, oak: 1, willow: 2, palm: 2, maple: 3, cherry: 4, bluegum: 5, goldleaf: 6 }; // the axe level each tree needs
 const TREE = {};
 for (const [id, n, lv, xp, v, c, h] of TREES) {
   TREE[id] = { id, n, lv, xp, c, h, item: item(id + '_log', n + ' log', v, 'Timber', ['log', h, c]) };
@@ -244,6 +257,7 @@ for (const [id, n, lv, xp, v, c, h] of TREES) {
 
 // fish: name, level, xp, value, colours, water types
 const FISH = [['Minnow', 1, 12, 4, '#9fc3d8', '#fff', 'river marsh'], ['Perch', 5, 20, 8, '#8fae3a', '#f3e27a', 'river'], ['Trout', 12, 32, 15, '#c98a5a', '#ffd9b0', 'river'], ['Salmon', 24, 48, 30, '#ff7f5c', '#ffd0c0', 'river'], ['Pike', 36, 68, 52, '#5f8f4a', '#d2e8a0', 'river marsh'], ['Sardine', 1, 12, 5, '#7f9fd0', '#e8f2ff', 'sea'], ['Mackerel', 10, 28, 14, '#2f7fb0', '#c8f0ff', 'sea'], ['Snapper', 28, 54, 38, '#ff5a5a', '#ffc2b8', 'sea'], ['Tuna', 45, 88, 90, '#34508f', '#b8cdf5', 'sea'], ['Swordfish', 62, 125, 170, '#5a6fb5', '#e0e8ff', 'sea'], ['Mudfish', 8, 24, 11, '#8a6a3f', '#d8bf8f', 'marsh'], ['Glow eel', 40, 76, 75, '#1fd1a5', '#d2fff0', 'marsh'], ['Ice char', 20, 44, 27, '#8fd8ff', '#ffffff', 'ice'], ['Frost ray', 52, 104, 120, '#6aa8ff', '#e8f6ff', 'ice'], ['Sunfish', 74, 160, 260, '#ffb300', '#fff0a0', 'sea'], ['King sturgeon', 88, 210, 420, '#5b4b8a', '#d0c0ff', 'river']];
+const rodFor = lv => lv < 10 ? 0 : lv < 20 ? 1 : lv < 40 ? 2 : lv < 55 ? 3 : lv < 70 ? 4 : lv < 85 ? 5 : 6; // the rod level each fish needs
 const FISHT = FISH.map(([n, lv, xp, v, c, h, w]) => {
   const s = slug(n);
   item('raw_' + s, 'Raw ' + n.toLowerCase(), v, 'Fish', ['fish', c, h]);
@@ -304,9 +318,10 @@ for (const [n, s, c, h, v] of HATS) item(slug(n), n, v, 'Hats', ['hat_' + s, c, 
 for (const r of R) if (!I[r.out].v) I[r.out].v = Math.round(Object.entries(r.need).reduce((a, [k, n]) => a + (I[k] ? I[k].v || 40 : 0) * n, 0) * 1.45) + 6;
 
 /* ---------- economy: every way of earning is priced against mining the best rock at that level.
+   Early crops pay less per head because a good hoe, can and sickle work many tiles at once.
    A crafted tool sells for a little over its materials, so nobody gets rich hammering pickaxes. */
 const orePay = l => { const T = METALS.filter(m => m[0] !== 'tin').map(m => [m[3], m[5]]); let i = 0; while (i < T.length - 2 && T[i + 1][0] <= l) i++; const [a, b] = [T[i], T[i + 1]]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (l - a[0]) / (b[0] - a[0]))); };
-for (const c of Object.values(CROP)) I[c.item].v = Math.max(I[c.seed].v + 2, Math.round(orePay(c.lv) * .62 * 4.6 / (3.2 + c.lv / 18) + I[c.seed].v * .4));
+for (const c of Object.values(CROP)) I[c.item].v = Math.max(Math.round(I[c.seed].v * .6) + 2, Math.round(orePay(c.lv) * (.2 + .42 * Math.min(1, c.lv / 80)) * 4.6 / (3.2 + c.lv / 18) + I[c.seed].v * .4));
 for (const r of R) { const mats = Object.entries(r.need).reduce((a, [k, n]) => a + I[k].v * n, 0) / r.n; if (I[r.out].tool) I[r.out].sv = Math.round(mats * 1.3); if (I[r.out].food && !r.out.startsWith('grilled')) I[r.out].v = Math.round(mats * 1.4) + 6; }
 
 /* ---------- tractor upgrades: bought in order inside each line */
@@ -329,11 +344,11 @@ const HOUSE = [['Tent', 0, 6], ['Cabin', 900, 16], ['Farmhouse', 5200, 45], ['Ma
 const COOP = [['No coop', 0, 0], ['Crate coop', 120, 4], ['Barn coop', 1200, 10], ['Long house', 7000, 20], ['Egg palace', 40000, 40]]; // name, cost, hens
 
 /* ---------- shops: what each sells, what each pays extra for */
-const tiersOf = (a, b) => { const o = []; for (let t = a; t <= b; t++) for (const k in TOOLS) if (I[TIERS[t][0] + '_' + k]) o.push(TIERS[t][0] + '_' + k); return o; };
+const tiersOf = (a, b) => { const o = []; for (const k in LV) for (let n = a; n <= b; n++) o.push(LV[k][n].item); return o; };
 const SHOPS = {
   general: { n: 'General store', sell: ['chicken_feed', 'fuel_can', 'trail_map', 'compost', 'straw_hat', 'red_cap', 'blue_cap', 'green_cap', 'carrot_seed', 'radish_seed'], pay: .6, love: {} },
   tools: { n: 'Tool shop', sell: tiersOf(1, 3), pay: .5, love: { Bars: .9, Ores: .85, Parts: .95, Tools: .7 } },
-  tools2: { n: 'Master tools', sell: tiersOf(4, 7).concat('hard_hat'), pay: .5, love: { Bars: .95, Ores: .9, Parts: 1, Tools: .75 } },
+  tools2: { n: 'Master tools', sell: tiersOf(4, 6).concat('hard_hat'), pay: .5, love: { Bars: .95, Ores: .9, Parts: 1, Tools: .75 } },
   seeds: { n: 'Seed shop', sell: Object.values(CROP).map(c => c.seed).concat('compost'), pay: .5, love: { Crops: .95, Supplies: .8 } },
   hatchery: { n: 'Hatchery', sell: ['chicken_feed'], pay: .5, love: { Eggs: .95 }, hens: 1 },
   garage: { n: 'Tractor garage', sell: ['fuel_can', 'hard_hat'], pay: .4, love: {}, garage: 1 },
@@ -488,7 +503,7 @@ const RS = 48, CH = 16, CP = 48;            // tiles per region, tiles per chunk
 const G = { grass: 0, meadow: 1, lawn: 2, dirt: 3, road: 4, plaza: 5, sand: 6, rock: 7, soil: 8, water: 9, bridge: 10, snow: 11, marsh: 12, lane: 13 };
 const GCH = { '.': G.grass, ';': G.meadow, ',': G.lawn, ':': G.dirt, '#': G.road, '+': G.plaza, s: G.sand, r: G.rock, f: G.soil, '~': G.water, '=': G.bridge, w: G.snow, m: G.marsh, L: G.lane };
 // object letters -> [kind, id, solid]
-const OCH = { T: ['tree', 'elm', 1], P: ['tree', 'pine', 1], O: ['tree', 'oak', 1], W: ['tree', 'willow', 1], M: ['tree', 'maple', 1], C: ['tree', 'cherry', 1], A: ['tree', 'palm', 1], B: ['tree', 'bluegum', 1],
+const OCH = { T: ['tree', 'elm', 1], P: ['tree', 'pine', 1], O: ['tree', 'oak', 1], W: ['tree', 'willow', 1], M: ['tree', 'maple', 1], C: ['tree', 'cherry', 1], A: ['tree', 'palm', 1], B: ['tree', 'bluegum', 1], D: ['tree', 'goldleaf', 1],
   1: ['rock', 'copper', 1], 2: ['rock', 'tin', 1], 3: ['rock', 'iron', 1], 4: ['rock', 'coal', 1], 5: ['rock', 'silver', 1], 6: ['rock', 'gold', 1], 7: ['rock', 'cobalt', 1], 8: ['rock', 'titanium', 1], 9: ['rock', 'tungsten', 1], 0: ['rock', 'starmetal', 1], G: ['rock', 'gem', 1], S: ['rock', 'stone', 1], a: ['rock', 'salt', 1], j: ['rock', 'jade', 1], o: ['rock', 'obsidian', 1], n: ['rock', 'sunstone', 1], x: ['rock', 'meteor', 1],
   b: ['forage', 'berries', 1], u: ['forage', 'mushrooms', 0], y: ['forage', 'flowers', 0], h: ['forage', 'shells', 0], $: ['dig', 'relic', 0],
   '^': ['crag', '', 1], F: ['fence', '', 1], H: ['hedge', '', 1], K: ['cactus', '', 1], '%': ['fish', '', 1], i: ['lamp', '', 1] };
@@ -855,6 +870,7 @@ Object.assign(MODELS, {
   tree_maple: q => { q.cyl(0, 0, 0, .19, .11, .95, DWOOD, 7); q.ball(0, 1.3, 0, .74, .6, .74, 'A', 1, .22).ball(.3, 1.6, .15, .48, .42, .48, 'B', 1, .22).ball(-.38, 1.45, -.1, .46, .42, .46, 'A', 1, .22).ball(0, 1.86, -.05, .34, .3, .34, 'B', 1, .2); },
   tree_cherry: q => { q.cyl(0, 0, 0, .16, .1, .75, '#6a4048', 7); q.at(0, .7, 0, 0, 0, .6, 1, r => r.cyl(0, 0, 0, .07, .05, .5, '#6a4048', 5)).at(0, .7, 0, 0, 0, -.6, 1, r => r.cyl(0, 0, 0, .07, .05, .5, '#6a4048', 5)); q.ball(-.42, 1.2, .05, .52, .4, .52, 'A', 1, .16).ball(.42, 1.24, 0, .52, .42, .52, 'A', 1, .16).ball(0, 1.28, .38, .46, .36, .42, 'B', 1, .16).ball(0, 1.55, -.1, .56, .38, .52, 'B', 1, .16); for (let i = 0; i < 9; i++) q.box(hash(i, 1) * 1.6 - .8, .02, hash(i, 2) * 1.6 - .8, .08, .012, .08, 'B'); },
   tree_palm: q => { let x = 0; for (let i = 0; i < 6; i++) { q.cyl(x, i * .3, 0, .13 - i * .008, .11 - i * .008, .31, i % 2 ? '#b5824a' : '#a5723c', 7); x += .035 * i * .6; } for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; q.at(x, 1.85, 0, 0, a, 0, 1, r => r.at(0, 0, 0, .25, 0, 0, 1, s => s.box(0, 0, .3, .2, .04, .62, i % 2 ? 'A' : 'B', .8).at(0, .02, .58, .62, 0, 0, 1, t => t.box(0, 0, .26, .17, .035, .56, i % 2 ? 'A' : 'B', .5)))); } for (const a of [0, 2.1, 4.2]) q.ball(x + Math.sin(a) * .13, 1.74, Math.cos(a) * .13, .1, .1, .1, DWOOD, 1); },
+  tree_goldleaf: q => { q.cyl(0, 0, 0, .24, .13, 1.15, '#f3e6cf', 8); for (const s of [-1, 1]) q.at(0, .95, 0, 0, 0, s * .7, 1, r => r.cyl(0, 0, 0, .08, .05, .6, '#f3e6cf', 6)); q.ball(-.5, 1.45, .08, .56, .44, .56, 'A', 1, .16).ball(.52, 1.5, -.04, .56, .46, .56, 'A', 1, .16).ball(0, 1.42, -.46, .52, .42, .5, 'A', 1, .16).ball(.04, 1.4, .48, .5, .4, .48, 'A', 1, .16).ball(0, 1.9, 0, .62, .5, .6, 'B', 1, .16); for (let i = 0; i < 7; i++) q.ball(Math.sin(i * 2.4) * .5, .03, Math.cos(i * 2.4) * .5, .07, .02, .05, 'A', 0); },
   tree_bluegum: q => { q.cyl(0, 0, 0, .15, .09, 1.5, '#e2dcea', 7); q.ball(-.32, 1.5, .1, .42, .36, .42, 'A', 1, .18).ball(.36, 1.7, 0, .44, .38, .44, 'A', 1, .18).ball(0, 2.05, 0, .46, .4, .46, 'B', 1, .18).ball(.05, 1.6, -.3, .4, .34, .4, 'A', 1, .18); },
   stump: q => q.cyl(0, 0, 0, .23, .18, .24, WOOD, 8).cyl(0, .24, 0, .165, .165, .012, '#e8c890', 8),
   // rocks: nuggets use the ore colours
@@ -948,7 +964,7 @@ let S = null;                      // the saved game
 const SKINS = ['#ffdcb8', '#f0c090', '#c98d5e', '#8d5a3a', '#5f3b28'], HAIRS = ['#4a2f1a', '#1f1a1a', '#d8a03f', '#a5432a', '#9aa0a8', '#7a4fd0', '#2f9b8f'], SHIRTS = ['#e0483f', '#2f8fe0', '#21a35a', '#ffc81f', '#9b4dff', '#ff7fb0', '#ff8420', '#13b3b8'];
 function fresh(name, look) {
   const xp = {}; for (const k of SK) xp[k] = 0;
-  return { v: 1, name, look, x: 72.5, y: 73.5, coins: 60, xp, bag: [['bread_loaf', 2], ['radish_seed', 6]], slots: 28, bank: {}, tools: { pickaxe: 0, axe: 0, rod: 0, hoe: 0, can: 0, sickle: 0 }, veh: 0, hasMower: 0, hasTractor: 0, fuel: 60, up: {}, seed: 'radish', cut: {}, soil: {}, own: {}, feed: 0, fav: {}, m: {}, jobs: [], seen: {}, sets: {}, visited: {}, hatsOn: null, stats: { mowed: 0, crossed: 0, streak: 0, best: 0, flights: 0, earned: 0, played: 0, raceWins: 0 }, bots: {}, boost: 0, pk: 1, opt: { auto: 1, zoom: 0, v3: 1, vm: 55, vs: 70, day: 1, sort: 0 }, made: Math.floor(now()), saved: 0 };
+  return { v: 1, name, look, x: 72.5, y: 73.5, coins: 60, xp, bag: [['bread_loaf', 2], ['radish_seed', 6]], slots: 28, bank: {}, tools: { pickaxe: 0, axe: 0, rod: 0, hoe: 0, can: 0, sickle: 0 }, veh: 0, hasMower: 0, hasTractor: 0, fuel: 60, up: {}, seed: 'radish', cut: {}, soil: {}, own: {}, feed: 0, fav: {}, m: {}, jobs: [], seen: {}, sets: {}, visited: {}, hatsOn: null, stats: { mowed: 0, crossed: 0, streak: 0, best: 0, flights: 0, earned: 0, played: 0, raceWins: 0 }, bots: {}, boost: 0, pk: 2, opt: { auto: 1, zoom: 0, v3: 1, vm: 55, vs: 70, day: 1, sort: 0 }, made: Math.floor(now()), saved: 0 };
 }
 const lv = k => lvOf(S.xp[k]);
 const totalLv = () => SK.reduce((a, k) => a + lv(k), 0);
@@ -958,7 +974,7 @@ let slot = 0, saveOK = true; const slotKey = n => SAVE_KEY + (n ? '.' + (n + 1) 
 function save() { if (!S || !started) return; S.x = me.x; S.y = me.y; S.saved = Math.floor(now()); const t = now(), K = slotKey(slot); for (const k in S.cut) if (S.cut[k][0] < t) delete S.cut[k]; try { const s = JSON.stringify(S), old = localStorage.getItem(K); if (old && S.saved % 300 < 12) localStorage.setItem(K + '.backup', old); localStorage.setItem(K, s); saveOK = true; } catch (e) { saveOK = false; } }
 function loadSave(n = 0) { for (const k of [slotKey(n), slotKey(n) + '.backup']) try { const s = localStorage.getItem(k); if (s) return upgradeSave(JSON.parse(s)); } catch (e) { } return null; }
 function delSave(n) { try { localStorage.removeItem(slotKey(n)); localStorage.removeItem(slotKey(n) + '.backup'); } catch (e) { } }
-function upgradeSave(o) { if (!o || !o.xp || !o.bag) throw new Error('not a save'); const f = fresh(o.name, o.look), oldPicks = !o.pk; for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.stats) o.stats[k] ??= f.stats[k]; for (const k in f.tools) o.tools[k] ??= 0; for (const k of SK) o.xp[k] ??= 0; if (oldPicks) { o.pk = 1; o.tools.pickaxe = Math.min(6, o.tools.pickaxe); for (const b of o.bag) if (b[0] === 'tungsten_pickaxe') b[0] = 'starmetal_pickaxe'; } o.bag = o.bag.filter(b => I[b[0]]); for (const k in o.seen) if (!I[k]) delete o.seen[k]; for (const k in o.bank) if (!I[k]) delete o.bank[k]; return o; }
+function upgradeSave(o) { if (!o || !o.xp || !o.bag) throw new Error('not a save'); const f = fresh(o.name, o.look), oldPicks = !o.pk, oldTools = (o.pk || 0) < 2; for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.stats) o.stats[k] ??= f.stats[k]; for (const k in f.tools) o.tools[k] ??= 0; for (const k of SK) o.xp[k] ??= 0; if (oldPicks) { o.pk = 1; o.tools.pickaxe = Math.min(6, o.tools.pickaxe); for (const b of o.bag) if (b[0] === 'tungsten_pickaxe') b[0] = 'starmetal_pickaxe'; } if (oldTools) { o.pk = 2; for (const k in o.tools) o.tools[k] = Math.min(6, o.tools[k]); const up = id => id.replace(/^tungsten_(axe|rod|hoe|can|sickle)$/, 'starmetal_$1'); for (const b of o.bag) b[0] = up(b[0]); for (const k of Object.keys(o.bank)) if (up(k) !== k) { o.bank[up(k)] = (o.bank[up(k)] || 0) + o.bank[k]; delete o.bank[k]; } } o.bag = o.bag.filter(b => I[b[0]]); for (const k in o.seen) if (!I[k]) delete o.seen[k]; for (const k in o.bank) if (!I[k]) delete o.bank[k]; return o; }
 const saveCode = () => 'PP1.' + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 const readCode = t => { t = t.trim(); return upgradeSave(JSON.parse(t.startsWith('PP1.') ? decodeURIComponent(escape(atob(t.slice(4)))) : t)); };
 
@@ -1004,7 +1020,7 @@ function makeJobs() { // three offers that fit your levels; new ones every ten m
   const best = (list, l) => { const ok = list.filter(o => o.lv <= l); return ok[Math.max(0, ok.length - 1 - (Math.random() * 3 | 0))]; };
   const mk = [
     () => { const o = best(Object.values(ORE).filter(o => o.id !== 'stone' && o.id !== 'meteor' && canPick(o.id)), lv('mining')), n = 15 + (Math.random() * 5 | 0) * 5; return { do: 'gain', what: o.item, n, txt: `Mine ${n} ${I[o.item].n.toLowerCase()}`, sk: 'mining', pay: Math.round(n * I[o.item].v * .7) + 30, xp: Math.round(n * o.xp * .3) }; },
-    () => { const o = best(Object.values(TREE), lv('wood')), n = 15 + (Math.random() * 5 | 0) * 5; return { do: 'gain', what: o.item, n, txt: `Cut ${n} ${I[o.item].n.toLowerCase()}s`, sk: 'wood', pay: Math.round(n * I[o.item].v * .7) + 30, xp: Math.round(n * o.xp * .3) }; },
+    () => { const o = best(Object.values(TREE).filter(t => canAxe(t.id)), lv('wood')), n = 15 + (Math.random() * 5 | 0) * 5; return { do: 'gain', what: o.item, n, txt: `Cut ${n} ${I[o.item].n.toLowerCase()}s`, sk: 'wood', pay: Math.round(n * I[o.item].v * .7) + 30, xp: Math.round(n * o.xp * .3) }; },
     () => { const n = 100 + (Math.random() * 4 | 0) * 50 + lv('lawn') * 8; return { do: 'mow', n, txt: `Mow ${n} tiles of lawn`, sk: 'lawn', pay: Math.round(n * 1.6), xp: n * 2 }; },
     () => { const o = best(Object.values(CROP), lv('farming')), n = 10 + (Math.random() * 4 | 0) * 5; return { do: 'harvest', what: o.item, n, txt: `Grow ${n} ${o.n.toLowerCase()}`, sk: 'farming', pay: Math.round(n * I[o.item].v * .6) + 30, xp: Math.round(n * o.xp * .3) }; },
     () => { const n = 20 + (Math.random() * 4 | 0) * 5; return { do: 'fish', n, txt: `Catch ${n} fish of any kind`, sk: 'fishing', pay: n * (6 + lv('fishing')), xp: n * (8 + lv('fishing')) }; },
@@ -1107,17 +1123,21 @@ const canFarm = (x, y) => { const p = plotAt(x, y); return !p || !!S.own[p.id]; 
 const grown = s => (now() - s.t) / CROP[s.c].t, ripe = s => grown(s) >= 1;
 function till(x, y, q) { S.soil[tkey(x, y)] = { c: 0, t: 0 }; gainXP('farming', 3); if (!q) sfx('dig'); puff(x + .5, y + .6, '#7b4f2c'); if (q) puff(x + .5, y + .5, '#a5723c', .3); }
 function sow(x, y, q) { const c = CROP[S.seed]; if (!c) return false; if (lv('farming') < c.lv) { if (!q) log(`${c.n} needs Farming level ${c.lv}.`, 'warn'); return false; } if (!take(c.seed)) { if (!q) log(`You have no ${c.n.toLowerCase()} seeds. The seed shop sells them.`, 'warn'); return false; } S.soil[tkey(x, y)] = { c: c.id, t: now(), w: 0 }; gainXP('farming', 2 + c.xp * .1); ev('plant', c.item, 1); if (q) for (let i = 0; i < 2; i++) part(x + rnd(), y + rnd(), .5, 0, 0, -.5, .4, c.c, .035, 6); else sfx('pop'); return true; }
-function harvest(x, y, q) { const s = S.soil[tkey(x, y)], c = CROP[s.c], n = Math.round((2 + rnd(2) + lv('farming') / 30 + S.tools.sickle * .3 + (S.up.combine && S.veh === 2 ? S.up.combine * .4 : 0)) * (s.f ? 2 : 1)); S.soil[tkey(x, y)] = { c: 0, t: 0 }; give(c.item, n, q); gainXP('farming', c.xp * 1.5); ev('harvest', c.item, n); if (Math.random() < .35) give(c.seed, 1, 1); sfx('pop'); burst(x + .5, y + .5, 8, c.c, .4); }
+function water(x, y, q) { const s = S.soil[tkey(x, y)], rem = CROP[s.c].t * (1 - grown(s)); s.w = 1; s.t -= rem * canCut(S.tools.can); gainXP('farming', 2); if (!q) sfx('water'); for (let i = 0; i < 5; i++) puff(x + rnd(), y + rnd(), '#7fd0ff'); }
+function soilNear(x, y, job, n) { const o = []; for (let b = y - 3; b <= y + 3; b++) for (let a = x - 3; a <= x + 3; a++) if (gAt(a, b) === G.soil && canFarm(a, b) && soilJob(a, b) === job) o.push([a, b, Math.hypot(a - x, b - y)]); return o.sort((a, b) => a[2] - b[2]).slice(0, n); } // the tiles one swing reaches
+function harvest(x, y, q) { const s = S.soil[tkey(x, y)], c = CROP[s.c], n = Math.round((2 + rnd(2) + lv('farming') / 30 + moreCrop(S.tools.sickle) + (S.up.combine && S.veh === 2 ? S.up.combine * .4 : 0)) * (s.f ? 2 : 1)); S.soil[tkey(x, y)] = { c: 0, t: 0 }; give(c.item, n, q); gainXP('farming', c.xp * 1.5); ev('harvest', c.item, n); if (Math.random() < .35) give(c.seed, 1, 1); sfx('pop'); burst(x + .5, y + .5, 8, c.c, .4); return n; }
 const soilJob = (x, y) => { const s = S.soil[tkey(x, y)]; return !s ? 'till' : !s.c ? 'sow' : ripe(s) ? 'harvest' : !s.w ? 'water' : null; };
 
 /* ---------- things you do over time: gathering and farm work */
 function startAct(a) { if (S.veh) setVeh(0); me.act = Object.assign({ t: 0 }, a); facing(me, a.x + .5 - me.x, a.y + .5 - me.y); }
-const toolIcon = k => { if (k === 'pickaxe') return PICKS[S.tools.pickaxe].icon; const t = TIERS[S.tools[k]]; return [k, t[3], t[4]]; };
+const toolIcon = k => LV[k][S.tools[k]].icon;
+const tooHard = (what, k, n) => { const t = LV[k][n].name.toLowerCase(); sfx('hit'); log(`${what} needs ${/^[aeiou]/.test(t) ? 'an' : 'a'} ${t} or better.`, 'warn'); };
+const canAxe = id => S.tools.axe >= AXEFOR[id];
 const canPick = id => S.tools.pickaxe >= PICKFOR[id];
 function gather(x, y) {
   const o = objAt(x, y); if (!o || isGone(x, y)) return; const [k, id] = o;
-  if (k === 'rock') { if (lv('mining') < rockLv(id)) return log(`${rockName(id)} needs Mining level ${rockLv(id)}.`, 'warn'); if (!canPick(id)) { const p = PICKS[PICKFOR[id]]; sfx('hit'); return log(`Too hard. ${rockName(id)} needs ${/^[aeiou]/i.test(p.name) ? 'an' : 'a'} ${p.name.toLowerCase()} or better.`, 'warn'); } startAct({ k: 'mine', x, y, id, sk: 'mining', tool: toolIcon('pickaxe') }); }
-  else if (k === 'tree') { if (lv('wood') < TREE[id].lv) return log(`${TREE[id].n} needs Woodcutting level ${TREE[id].lv}.`, 'warn'); startAct({ k: 'chop', x, y, id, sk: 'wood', tool: toolIcon('axe') }); }
+  if (k === 'rock') { if (lv('mining') < rockLv(id)) return log(`${rockName(id)} needs Mining level ${rockLv(id)}.`, 'warn'); if (!canPick(id)) return tooHard(rockName(id), 'pickaxe', PICKFOR[id]); startAct({ k: 'mine', x, y, id, sk: 'mining', tool: toolIcon('pickaxe') }); }
+  else if (k === 'tree') { if (lv('wood') < TREE[id].lv) return log(`${TREE[id].n} needs Woodcutting level ${TREE[id].lv}.`, 'warn'); if (!canAxe(id)) return tooHard(TREE[id].n, 'axe', AXEFOR[id]); startAct({ k: 'chop', x, y, id, sk: 'wood', tool: toolIcon('axe') }); }
   else if (k === 'fish') startAct({ k: 'fish', x, y, id: 'fish', sk: 'fishing', tool: toolIcon('rod') });
   else if (k === 'forage') startAct({ k: 'pick', x, y, id, sk: 'forage' });
   else if (k === 'dig') startAct({ k: 'dig', x, y, id: 'relic', sk: 'forage', tool: toolIcon('hoe') });
@@ -1125,13 +1145,13 @@ function gather(x, y) {
 const forageFor = (x, y, kind, L) => { const r = regAt(x, y), list = FORAGE[kind], names = r && r.d.forage && r.d.forage[kind]; let ok = names ? list.filter(f => names.includes(I[f.item].n)) : list.slice(0, 2); const can = ok.filter(f => f.lv <= L); return { ok, can }; };
 function stepAct(dt) {
   const a = me.act; if (a.k === 'craft') return stepCraft(dt); a.t += dt; const T = (k) => S.tools[k];
-  if (a.k === 'soil') { if (a.t < (a.job === 'harvest' ? .45 : .55) - T(a.job === 'till' ? 'hoe' : a.job === 'water' ? 'can' : 'sickle') * .035) return; const { x, y, job } = a, s = S.soil[tkey(x, y)]; let ok = true; if (soilJob(x, y) !== job) ok = true; else if (job === 'till') till(x, y); else if (job === 'sow') { ok = sow(x, y); if (!ok && !has(S.seed + '_seed')) openPanel('seeds'); } else if (job === 'water') { s.w = 1; const rem = CROP[s.c].t * (1 - grown(s)); s.t -= rem * (.25 + T('can') * .04); gainXP('farming', 2); sfx('water'); for (let i = 0; i < 6; i++) puff(x + rnd(), y + rnd(), '#7fd0ff'); } else harvest(x, y); me.act = null; if (ok && S.opt.auto) nextSoil(x, y, job); return; }
-  const tool = a.k === 'mine' ? 'pickaxe' : a.k === 'chop' ? 'axe' : a.k === 'fish' ? 'rod' : null, tier = tool ? T(tool) : 2, gap = a.k === 'pick' ? .7 : a.k === 'mine' ? pickGap(tier) : 1.15 - tier * .07;
+  if (a.k === 'soil') { const { x, y, job } = a, n = T(SOILTOOL[job]); if (a.t < soilGap(job, n)) return; const got = {}; let ok = true, i = 0; for (const [p, q] of soilNear(x, y, job, reach(n))) { if (job === 'till') till(p, q, i); else if (job === 'sow') { if (!sow(p, q, i)) { ok = i > 0; if (!ok && !has(S.seed + '_seed')) openPanel('seeds'); break; } } else if (job === 'water') water(p, q, i); else { const c = CROP[S.soil[tkey(p, q)].c].item; got[c] = (got[c] || 0) + harvest(p, q, 1); } i++; } Object.keys(got).forEach((c, j) => floatText(x + .5, y + .5, 1.7 + j * .4, '+' + got[c] + ' ' + I[c].n, '#fff', I[c].i)); me.act = null; if (ok && S.opt.auto) nextSoil(x, y, job); return; }
+  const tool = a.k === 'mine' ? 'pickaxe' : a.k === 'chop' ? 'axe' : a.k === 'fish' ? 'rod' : null, tier = tool ? T(tool) : 2, gap = a.k === 'pick' ? .7 : pickGap(tier);
   if (isGone(a.x, a.y)) { me.act = null; if (S.opt.auto) nextLike(a); return; }
   if (a.t < gap) return; a.t = 0; const L = lv(a.sk), roll = (req) => Math.random() < clamp(.5 + (L - req) * .012 + tier * .05, .2, .97); const key = tkey(a.x, a.y);
   if (a.k === 'mine') { sfx('hit'); puff(a.x + .5, a.y + .6, '#a8a39b', .4); if (a.id === 'gem') { if (roll(12)) { const ok = GEMS.filter(g => g[1] <= L), g = ok[Math.max(0, ok.length - 1 - (Math.random() ** .6 * ok.length | 0))] || GEMS[0]; give('rough_' + slug(g[0])); gainXP('mining', 25 + g[1] * 2); ev('mine', 'gem', 1); if (Math.random() < .5) gone.set(key, now() + 45); } return; } const O = ORE[a.id]; if (roll(O.lv)) { const n = Math.random() < pickTwo(tier) ? 2 : 1; give(O.item, n); gainXP('mining', O.xp * n); ev('mine', O.item, n); if (Math.random() < .03) give('rough_' + slug(GEMS[Math.min(GEMS.length - 1, Math.random() * (1 + L / 12) | 0)][0])); if (Math.random() < .3) gone.set(key, now() + 8 + O.lv * .5); } }
-  else if (a.k === 'chop') { sfx('chop'); me.shake = key; me.shakeT = 1; clip(a.x + .5 + rnd(-.6, .6), a.y + .5 + rnd(-.4, .4), TREE[a.id].c, 1.5); const O = TREE[a.id]; if (roll(O.lv)) { give(O.item); gainXP('wood', O.xp); ev('chop', O.item, 1); if (Math.random() < .16) { gone.set(key, now() + 14 + O.lv * .6); sfx('fall'); } } }
-  else if (a.k === 'fish') { const w = regAt(a.x, a.y).d.fish || 'river', ok = FISHT.filter(f => f.w.includes(w) && f.lv <= L); if (!ok.length) { log('Nothing here bites at your level yet.', 'warn'); me.act = null; return; } const f = ok[Math.max(0, ok.length - 1 - (Math.random() ** 1.4 * ok.length | 0))]; if (roll(f.lv)) { give(f.item); gainXP('fishing', f.xp); ev('fish', f.item, 1); sfx('water'); if (Math.random() < .02) give(pick(RELICS)); if (Math.random() < .06) gone.set(key, now() + 12); } }
+  else if (a.k === 'chop') { sfx('chop'); me.shake = key; me.shakeT = 1; clip(a.x + .5 + rnd(-.6, .6), a.y + .5 + rnd(-.4, .4), TREE[a.id].c, 1.5); const O = TREE[a.id]; if (roll(O.lv)) { const n = Math.random() < pickTwo(tier) ? 2 : 1; give(O.item, n); gainXP('wood', O.xp * n); ev('chop', O.item, n); if (Math.random() < .16) { gone.set(key, now() + 14 + O.lv * .6); sfx('fall'); } } }
+  else if (a.k === 'fish') { const w = regAt(a.x, a.y).d.fish || 'river', ok = FISHT.filter(f => f.w.includes(w) && f.lv <= L && rodFor(f.lv) <= tier); if (!ok.length) { const f = FISHT.filter(f => f.w.includes(w)).sort((a, b) => a.lv - b.lv)[0]; me.act = null; return L < f.lv ? log(`${f.n || I[f.item].n} needs Fishing level ${f.lv}.`, 'warn') : tooHard(I[f.item].n, 'rod', rodFor(f.lv)); } const f = ok[Math.max(0, ok.length - 1 - (Math.random() ** 1.4 * ok.length | 0))]; if (roll(f.lv)) { const n = Math.random() < pickTwo(tier) ? 2 : 1; give(f.item, n); gainXP('fishing', f.xp * n); ev('fish', f.item, n); sfx('water'); if (Math.random() < .02) give(pick(RELICS)); if (Math.random() < .06) gone.set(key, now() + 12); } }
   else if (a.k === 'pick') { const { ok, can } = forageFor(a.x, a.y, a.id, L); if (!can.length) { log(`Picking here needs Foraging level ${Math.min(...ok.map(f => f.lv))}.`, 'warn'); me.act = null; return; } const f = pick(can); give(f.item, 1 + (Math.random() < L / 120 ? 1 : 0)); gainXP('forage', f.xp); ev('forage', f.item, 1); sfx('pop'); if (a.id !== 'berries' || Math.random() < .4) gone.set(key, now() + 40); }
   else if (a.k === 'dig') { const r = regAt(a.x, a.y), set = r.d.relics && Math.random() < .7 ? SETS[r.d.relics][1].map(q => slug(q[0])) : RELICS, miss = set.filter(i => !S.seen[i]); give(miss.length && Math.random() < .6 ? pick(miss) : pick(set)); gainXP('forage', 60); ev('dig', 'relic', 1); sfx('dig'); gone.set(key, now() + 240); }
 }
@@ -1213,7 +1233,7 @@ function decide(b) {
 }
 const myLawn = () => S.veh || lv('lawn') < 6 || S.jobs.some(j => j.do === 'mow') || Object.keys(S.m).some(k => { const p = stepProgress(k); return p && p.s.do === 'mow'; }); // they leave the grass to you when you need it
 function lawnSpot(b) { if (bots.some(o => o !== b && (o.st === 'mow' || o.toMow))) return null; const mine = myLawn(); for (const r of W.reg.values()) { if (Math.abs(r.x0 + 24 - b.x) > 50 || Math.abs(r.y0 + 24 - b.y) > 50) continue; const l = resList(r).lawn; if (l.length < 20 || mine && Math.abs(r.x0 + 24 - me.x) < 60 && Math.abs(r.y0 + 24 - me.y) < 60) continue; for (let i = 0; i < 12; i++) { const p = pick(l); if (!isCut(...p) && !blocked(...p)) return p; } } return null; }
-function work(b, w) { if (isGone(w.x, w.y)) { b.st = 'think'; b.t = rnd(.3, 1); return; } b.st = 'work'; b.act = Object.assign({ t: 0, end: rnd(35, 130) }, w); facing(b, w.x + .5 - b.x, w.y + .5 - b.y); const tr = TIERS.filter(t => t[2] <= bl(b, w.sk)).pop(); b.act.tool = w.k === 'rock' ? PICKS.filter(p => p.lv <= bl(b, w.sk)).pop().icon : w.k === 'tree' ? ['axe', tr[3], tr[4]] : w.k === 'fish' ? ['rod', tr[3], tr[4]] : null; }
+function work(b, w) { if (isGone(w.x, w.y)) { b.st = 'think'; b.t = rnd(.3, 1); return; } b.st = 'work'; b.act = Object.assign({ t: 0, end: rnd(35, 130) }, w); facing(b, w.x + .5 - b.x, w.y + .5 - b.y); const tr = LADDER.filter(t => t[2] <= bl(b, w.sk)).pop(); b.act.tool = w.k === 'rock' ? PICKS.filter(p => p.lv <= bl(b, w.sk)).pop().icon : w.k === 'tree' ? ['axe', tr[3], tr[4]] : w.k === 'fish' ? ['rod', tr[3], tr[4]] : null; }
 function botXP(b, k, n) { const L = bl(b, k), want = clamp(lv(k) + b.off * .6 + (b.fav.includes(k) ? 2 : 0), 1, 99); b.sv.xp[k] += n * clamp(1 + (want - L) * .6, .12, 9); const L2 = bl(b, k); if (L2 > L && L2 > 2) { if (Math.hypot(b.x - me.x, b.y - me.y) < 22) { floatText(b.x, b.y, 1.8, `${SKILLS[k][0]} ${L2}!`, '#ffe04f'); burst(b.x, b.y, 14, null, 1); } if (L2 % 5 === 0 || Math.random() < .3) log(`${b.name} reached ${SKILLS[k][0]} level ${L2}.`, 'bot'); if (Math.random() < .3) queueSay(b, pick(['lets gooo', `${SKILLS[k][0].toLowerCase()} ${L2} woo`, 'ding!', 'finally']), 1.2); } }
 function leave(b) { b.toMow = 0; b.st = 'away'; b.path = null; b.act = null; b.t = rnd(2, 9); }
 function arrive(b) { // walk in from just outside the view
@@ -1317,18 +1337,33 @@ function sfx(n) {
 
 /* ---------- descriptions */
 const orList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-const pickOpens = n => orList(ROCKS.filter(r => PICKFOR[r] === n).map(r => rockName(r).toLowerCase().replace(/ ore$/, '').replace('gem rock', 'gems')));
-const pickInfo = n => n ? `Level ${n} of 6. Opens ${pickOpens(n)}. ${Math.round((pickGap(0) / pickGap(n) - 1) * 100)}% faster, ${Math.round(pickTwo(n) * 100)}% chance of double ore. Mining level ${PICKS[n].lv}.` : 'Everyone starts with one.';
+// what each tool can work on, easiest first: [name, skill level, tool level, icon html, where to look]
+const TOOLWORK = {
+  pickaxe: ['rocks', () => ROCKS.map(r => [rockName(r), rockLv(r), PICKFOR[r], r === 'gem' ? img('rough', '#ff2e4d', '#fff') : itemImg(ORE[r].item), foundAt('rock:' + r)])],
+  axe: ['trees', () => TREES.map(t => [t[1], t[2], AXEFOR[t[0]], itemImg(t[0] + '_log'), foundAt('tree:' + t[0])])],
+  rod: ['fish', () => FISH.map(f => [f[0], f[1], rodFor(f[1]), itemImg('raw_' + slug(f[0])), { river: 'Rivers', 'river marsh': 'Rivers and marsh', sea: 'The sea', marsh: 'Marsh water', ice: 'Ice holes' }[f[6]] + '.'])],
+};
+for (const k in TOOLWORK) { const f = TOOLWORK[k][1]; TOOLWORK[k][1] = () => f().sort((a, b) => a[1] - b[1]); }
+const foundAt = w => { const L = Object.values(W.idx).filter(p => p.has.includes(w)).map(p => p.n.split(' ')[0]); return L.length ? 'In ' + orList(L) + '.' : ''; };
+const toolName = (k, many) => many ? { pickaxe: 'Pickaxes', axe: 'Axes', rod: 'Fishing rods', hoe: 'Hoes', can: 'Watering cans', sickle: 'Sickles' }[k] : TOOLS[k][0];
+function toolInfo(k, n) {
+  if (!n) return 'Everyone starts with one.'; const lvl = `Level ${n} of 6. `, ok = lv(TOOLS[k][1]) >= LV[k][n].lv, req = ok ? '' : ` <span class="no">Needs ${SKILLS[TOOLS[k][1]][0]} level ${LV[k][n].lv}.</span>`, r = reach(n);
+  if (k === 'hoe') return `${lvl}Tills and plants ${r} tiles a swing.${req}`;
+  if (k === 'can') return `${lvl}Waters ${r} tiles at once and cuts ${Math.round(canCut(n) * 100)}% off the growing time.${req}`;
+  if (k === 'sickle') return `${lvl}Cuts ${r} tiles a swing, about ${moreCrop(n).toFixed(1)} more crops from each.${req}`;
+  const opens = TOOLWORK[k][1]().filter(w => w[2] === n).map(w => w[0].toLowerCase().replace(/ ore$/, '').replace('gem rock', 'gems'));
+  return `${lvl}${opens.length ? `Opens ${orList(opens)}. ` : ''}${Math.round((pickGap(0) / pickGap(n) - 1) * 100)}% faster, ${Math.round(pickTwo(n) * 100)}% chance of double ${{ pickaxe: 'ore', axe: 'logs', rod: 'fish' }[k]}.${req}`;
+}
 const LINKS = [['https://TarazedCad.com/', 'TarazedCad.com', 'Free and easy CAD in your browser', '<path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/>'], ['https://buymeacoffee.com/kybamboo', 'Buy me a coffee', 'If you had fun out here', '<path d="M5 9h11v6.5A4.5 4.5 0 0 1 11.500 20h-2A4.500 4.500 0 0 1 5 15.500z"/><path d="M16 10.500h1.800a2.600 2.600 0 0 1 0 5.200H16M8.500 3.500c-.8 1 .8 1.700 0 3M12.500 3.500c-.8 1 .8 1.700 0 3"/>'], ['https://kybamboo.github.io/', 'More games and programs', 'kybamboo.github.io', '<path d="M7 8h10a5 5 0 0 1 4.800 6.300l-.6 2.200a2.300 2.300 0 0 1-4 .8L15.500 15h-7l-1.700 2.300a2.300 2.300 0 0 1-4-.8l-.6-2.200A5 5 0 0 1 7 8z"/><path d="M7.500 10v3M6 11.500h3M16 11.500h.01M18 12.500h.01"/>']].map(([u, t, s, p]) => `<a class="lk" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span><b>${t}</b><small>${s}</small></span></a>`).join('');
 function itemInfo(id) {
-  const i = I[id]; if (i.tool === 'pickaxe') return pickInfo(i.tier); if (i.tool) return `Needs ${SKILLS[i.sk][0]} level ${i.lv}. Goes on your tool belt.`; if (i.crop) return `Plant in soil. Farming level ${i.lv}. Ready in ${fmtT(CROP[i.crop].t)}.`; if (i.food) return `Eat for 25% more XP (${fmtT(foodT(id))}).`; if (i.hat) return 'Wear it. No powers, all style.'; if (i.set) return `Part of the ${i.set} set.`;
+  const i = I[id]; if (i.tool) return toolInfo(i.tool, i.tier); if (i.crop) return `Plant in soil. Farming level ${i.lv}. Ready in ${fmtT(CROP[i.crop].t)}.`; if (i.food) return `Eat for 25% more XP (${fmtT(foodT(id))}).`; if (i.hat) return 'Wear it. No powers, all style.'; if (i.set) return `Part of the ${i.set} set.`;
   if (id === 'fuel_can') return 'Adds 40 fuel to your tractor.'; if (id === 'chicken_feed') return 'Ten meals for your hens.'; if (id === 'compost') return 'Use on growing crops nearby: doubles the harvest.'; if (id === 'grass_clippings') return 'Eight make a sack of compost at a workbench.'; if (id === 'trail_map') return 'Shows every place on the world map.'; if (id === 'blue_ribbon') return 'Proof of ten crossings in a row.';
   const used = R.filter(r => r.need[id]).map(r => I[r.out].n); return used.length ? 'Used for ' + used.slice(0, 3).join(', ').toLowerCase() + (used.length > 3 ? ' and more' : '') + '.' : 'Worth a few coins at the right shop.';
 }
 const foodT = id => Math.min(1200, 60 + I[id].v * 1.5);
 function useItem(id) {
   const i = I[id]; if (!inBag(id)) return;
-  if (i.tool) { if (lv(i.sk) < i.lv) return log(`You need ${SKILLS[i.sk][0]} level ${i.lv}.`, 'warn'); const old = S.tools[i.tool]; take(id); if (old) give(toolOf(i.tool, old) + '_' + i.tool, 1, 1); S.tools[i.tool] = i.tier; log(`You put the ${i.n.toLowerCase()} on your belt.`); sfx('step'); ev('equip', id, 1); }
+  if (i.tool) { if (lv(i.sk) < i.lv) return log(`You need ${SKILLS[i.sk][0]} level ${i.lv}.`, 'warn'); const old = S.tools[i.tool]; take(id); if (old) give(LV[i.tool][old].item, 1, 1); S.tools[i.tool] = i.tier; log(`You put the ${i.n.toLowerCase()} on your belt.`); sfx('step'); ev('equip', id, 1); }
   else if (i.crop) { S.seed = i.crop; log(`${i.n} ready. Tap tilled soil to plant.`); closePanel(); }
   else if (i.food) { take(id); S.boost = Math.max(S.boost, now()) + foodT(id); log(`Tasty. 25% more XP for ${fmtT(S.boost - now())}.`, 'new'); sfx('pop'); ev('eat', id, 1); }
   else if (i.hat) { S.hatsOn = S.hatsOn === id ? null : id; me.look.hat = S.hatsOn ? i.hat : null; sfx('pop'); }
@@ -1355,7 +1390,7 @@ const tabs = (list, cur) => `<div class="tabs">${list.map(([k, n]) => btn(n, 'ta
 const PANELS = {
   bag() {
     const sel = ui.sel && inBag(ui.sel) ? ui.sel : null, i = sel && I[sel];
-    return [`Bag <small>${S.bag.length}/${S.slots}</small>`, `<div class="belt">${Object.keys(TOOLS).map(k => { const nm = I[toolOf(k, S.tools[k]) + '_' + k].n, in_ = `${img(...toolIcon(k))}<small>${nm.split(' ')[0]}</small>`; return k === 'pickaxe' ? `<button data-a="open:picks" title="${nm}">${in_}</button>` : `<span title="${nm}">${in_}</span>`; }).join('')}</div><div class="find"><input id="bagq" placeholder="Search" aria-label="Search your bag" autocomplete="off" value="${esc(ui.q || '')}">${btn('Sort: ' + SORTS[S.opt.sort || 0][0], 'sort')}</div><div id="bagg">${bagGrid(sel)}</div>`,
+    return [`Bag <small>${S.bag.length}/${S.slots}</small>`, `<div class="belt">${Object.keys(TOOLS).map(k => { const nm = LV[k][S.tools[k]].name; return `<button data-a="open:tools:${k}" title="${nm}">${img(...toolIcon(k))}<small>${nm.split(' ')[0]}</small></button>`; }).join('')}</div><div class="find"><input id="bagq" placeholder="Search" aria-label="Search your bag" autocomplete="off" value="${esc(ui.q || '')}">${btn('Sort: ' + SORTS[S.opt.sort || 0][0], 'sort')}</div><div id="bagg">${bagGrid(sel)}</div>`,
       i ? `<div class="foot">${itemImg(sel)}<div><b>${i.n}</b><small>${itemInfo(sel)} Worth ${fmt(i.sv || i.v)}.</small></div><button class="b star ${S.fav[sel] ? 'on' : ''}" data-a="fav:${sel}" aria-label="${S.fav[sel] ? 'Remove from' : 'Add to'} favorites">${img('star', S.fav[sel] ? '#ffc81f' : '#dfe8da')}</button>${i.tool || i.crop || i.food || i.hat || ['fuel_can', 'chicken_feed', 'compost', 'trail_map'].includes(sel) ? btn(i.tool ? 'Equip' : i.crop ? 'Plant' : i.food ? 'Eat' : i.hat ? S.hatsOn === sel ? 'Take off' : 'Wear' : 'Use', 'use:' + sel, 'go') : ''}</div>` : ''];
   },
   skills() { return [`Skills <small>total ${totalLv()}</small>`, `<div class="skills">${SK.map(k => { const l = lv(k), a = xpFor(l), b = xpFor(l + 1), [n, c, ic] = SKILLS[k]; return `<button class="sk ${ui.tab === k ? 'on' : ''}" data-a="tab:${k}">${img(ic, ...skIcon(k))}<div><b>${n}</b>${bar(S.xp[k] - a, b - a, c)}<small>${l >= MAXLV ? 'Mastered' : fmt(b - S.xp[k]) + ' XP to go'}</small></div><strong>${l}</strong></button>${ui.tab === k ? `<div class="unl">${unlockList(k)}</div>` : ''}`; }).join('')}</div>`]; },
@@ -1364,14 +1399,16 @@ const PANELS = {
     return ['Missions', (act.length ? act.map(k => { const p = stepProgress(k); return `<div class="card"><h3>${esc(p.m.name)} <small>step ${p.i + 1} of ${p.of}${p.m.time ? ', ' + p.m.time : ''}</small></h3><p>${esc(p.s.say)}</p>${p.n > 1 ? bar(p.c, p.n) + `<small>${fmt(p.c)} / ${fmt(p.n)}</small>` : ''}${S.track === k ? '<small class="trk">Tracking on screen</small>' : btn('Track', 'track:' + k)}</div>`; }).join('') : '<p class="hint">No missions yet. People with a yellow mark over their head have work for you.</p>') + '<h3>Jobs</h3>' + (S.jobs.length ? S.jobs.map((j, i) => `<div class="card"><b>${esc(j.txt)}</b>${bar(j.c, j.n, 'var(--sun)')}<small>${j.c} / ${j.n}, pays ${fmt(j.pay)}</small>${btn('Drop', 'dropjob:' + i)}</div>`).join('') : '<p class="hint">Job boards stand in most towns. They refresh every ten minutes.</p>') + (done.length ? `<h3>Finished</h3><p class="hint">${done.map(k => esc((MISSIONS[k] || { name: k }).name)).join(', ')}</p>` : '')];
   },
   board() { const o = makeJobs(); return ['Job board', `<p class="hint">Take up to three. You get paid the moment one is done.</p>` + o.map((j, i) => row(img(SKILLS[j.sk][2], ...skIcon(j.sk)), esc(j.txt), `Pays ${fmt(j.pay)} coins and ${fmt(j.xp)} ${SKILLS[j.sk][0]} XP`, S.jobs.includes(j) || j.took ? '<small>Taken</small>' : btn('Take', 'job:' + i, 'go', S.jobs.length > 2))).join('')]; },
-  swap() { const o = ui.swap, line = (t, q) => row(img('chest'), t, `${esc(q.name)}, total level ${SK.reduce((a, k) => a + lvOf(q.xp[k]), 0)}, ${fmt(q.coins)} coins`, ''); return ['Replace this save?', o ? line(`In slot ${slot + 1} now`, S) + line('The one you are loading', o) + `<p>Loading it writes over slot ${slot + 1}. To keep both, go back and switch to an empty slot first.</p><div class="two">${btn('Go back', 'open:menu')}${btn('Replace it', 'swapsave', 'go')}</div>` : '<p class="hint">Nothing to load.</p>']; },
-  picks() {
-    const me_ = S.tools.pickaxe, L = lv('mining'), where = r => orList(Object.values(W.idx).filter(p => p.has.includes('rock:' + r)).map(p => p.n.split(' ')[0]));
-    return [`Pickaxes <small>level ${me_} of 6</small>`, '<p class="hint">Harder rock needs a better pickaxe. Buy one, or forge it at an anvil from a mountain of bars.</p>' + PICKS.slice(1).map(p => row(img(...p.icon), p.name, pickInfo(p.n) + (p.n > me_ ? ` ${p.n < 4 ? 'Tool shop, Harrow Green.' : 'Master tools, Stonejaw Peaks.'}` : ''), p.n === me_ ? '<small class="ok">On your belt</small>' : p.n < me_ ? '<small>Passed</small>' : `<b class="cost">${fmt(p.price)}</b>`, p.n < me_ ? 'dim' : '')).join('') + `<h3>All ${ROCKS.length} rocks</h3>` + ROCKS.map(r => row(r === 'gem' ? img('rough', '#ff2e4d', '#fff') : itemImg(ORE[r].item), rockName(r), `Mining level ${rockLv(r)}, ${PICKS[PICKFOR[r]].name.toLowerCase()}. ${where(r) ? 'In ' + where(r) + '.' : ''}`, L >= rockLv(r) && canPick(r) ? '<small class="ok">Open</small>' : '<small>Locked</small>')).join('')];
+  swap() { const o = ui.swap, line = (t, q) => row(img('chest'), t, `${esc(q.name)}, total level ${SK.reduce((a, k) => a + lvOf(q.xp[k]), 0)}, ${fmt(q.coins)} coins`, ''); return ['Replace this save?', o ? line(`In slot ${slot + 1} now`, S) + line('The one you are loading', o) + `<p>Loading it writes over slot ${slot + 1}. To keep both, go back and switch to an empty slot first.</p>${btn('Replace it', 'swapsave', 'go wide')}` : '<p class="hint">Nothing to load.</p>']; },
+  tools(first) { // every level of every tool, with what each one is good for
+    const k = TOOLS[ui.tab] ? ui.tab : TOOLS[first] ? first : 'pickaxe', mine = S.tools[k], shop = trail.concat({ open: ui.open }).filter(p => p.open === 'shop').pop(), sells = shop ? SHOPS[shop.arg].sell : [], work = TOOLWORK[k];
+    const list = LV[k].slice(1).map(t => row(img(...t.icon), t.name, toolInfo(k, t.n) + (t.n > mine && !sells.includes(t.item) ? ` ${t.n < 4 ? 'Tool shop, Harrow Green.' : 'Master tools, Stonejaw Peaks.'}` : ''), t.n === mine ? '<small class="ok">On your belt</small>' : t.n < mine ? '<small>Passed</small>' : sells.includes(t.item) ? btn(t.price.toLocaleString('en-US'), `buy:${t.item}:1`, 'pay', S.coins < t.price || lv(TOOLS[k][1]) < t.lv) : `<b class="cost">${t.price.toLocaleString('en-US')}</b>`, t.n < mine ? 'dim' : '')).join('');
+    return [`${toolName(k, 1)} <small>level ${mine} of 6</small>`, tabs([['pickaxe', 'Pickaxe'], ['axe', 'Axe'], ['rod', 'Rod'], ['hoe', 'Hoe'], ['can', 'Can'], ['sickle', 'Sickle']], k).replace('"tabs"', '"tabs six"') + `<p class="hint">${work ? `${work[0] === 'fish' ? 'Bigger' : 'Harder'} ${work[0]} need a better ${TOOLS[k][0].toLowerCase()}.` : 'Each level works more tiles at once.'} Buy one, or forge it at an anvil from a mountain of bars.</p>` + list
+      + (work ? `<h3>All ${work[1]().length} ${work[0]}</h3>` + work[1]().map(([n, l, t, ic, at]) => row(ic, n, `${SKILLS[TOOLS[k][1]][0]} level ${l}, ${LV[k][t].name.toLowerCase()}. ${at}`, lv(TOOLS[k][1]) >= l && mine >= t ? '<small class="ok">Open</small>' : '<small>Locked</small>')).join('') : '')];
   },
   shop(id) {
     const s = SHOPS[id], T = [['buy', 'Buy'], ['sell', 'Sell']]; if (s.garage) T.unshift(['up', 'Tractor']); if (s.hens) T.unshift(['hens', 'Hens']); const t = ui.tab && T.some(x => x[0] === ui.tab) ? ui.tab : T[0][0]; let h = tabs(T, t);
-    if (t === 'buy' && s.sell.some(i => I[i].tool === 'pickaxe')) h += btn('See all six pickaxes and 17 rocks', 'open:picks', 'wide'); if (t === 'buy') h += s.sell.filter(i => I[i].tool !== 'pickaxe' || I[i].tier > S.tools.pickaxe).map(i => row(itemImg(i), I[i].n, itemInfo(i), btn(fmt(buyPrice(i)), `buy:${i}:1`, 'pay', S.coins < buyPrice(i)) + (I[i].tool || I[i].hat || I[i].set ? '' : btn('×10', `buy:${i}:10`, 'pay', S.coins < buyPrice(i) * 10)))).join('');
+    let head = ''; const kinds = new Set(s.sell.map(i => I[i].tool).filter(Boolean)); if (t === 'buy' && kinds.size) h += btn('See every level of every tool', 'open:tools:' + [...kinds][0], 'wide'); if (t === 'buy') h += s.sell.filter(i => !I[i].tool || I[i].tier > S.tools[I[i].tool]).map(i => (kinds.size > 1 && head !== (I[i].tool || 'other') ? `<h3>${(head = I[i].tool || 'other') === 'other' ? 'Other things' : toolName(head, 1)}</h3>` : '') + row(itemImg(i), I[i].n, itemInfo(i), btn(I[i].tool ? buyPrice(i).toLocaleString('en-US') : fmt(buyPrice(i)), `buy:${i}:1`, 'pay', S.coins < buyPrice(i) || I[i].tool && lv(I[i].sk) < I[i].lv) + (I[i].tool || I[i].hat || I[i].set ? '' : btn('×10', `buy:${i}:10`, 'pay', S.coins < buyPrice(i) * 10)))).join('');
     if (t === 'sell') { const love = Object.keys(s.love); h += `<p class="hint">${love.length ? 'Pays best for ' + love.join(', ').toLowerCase() + '.' : 'Buys anything, at a modest price.'}</p>`; const L = S.bag.filter(b => sellPrice(b[0], id)).sort((a, b) => (s.love[I[b[0]].k] || 0) - (s.love[I[a[0]].k] || 0)); const lv_ = L.filter(b => !S.fav[b[0]] && s.love[I[b[0]].k] && !I[b[0]].tool && !I[b[0]].hat && !I[b[0]].set); if (lv_.length > 1) h += btn(`Sell all ${love.join(', ').toLowerCase()} for ${fmt(lv_.reduce((a, b) => a + sellPrice(b[0], id) * b[1], 0))}`, 'sellall:' + id, 'go wide'); h += L.map(([i, n]) => row(itemImg(i), I[i].n, `${fmt(n)} in bag, ${fmt(sellPrice(i, id))} each`, btn('1', `sell:${i}:1:${id}`) + btn('All', `sell:${i}:${n}:${id}`, 'pay'))).join('') || '<p class="hint">Your bag is empty.</p>'; }
     if (t === 'up') h += garage(); if (t === 'hens') { const o = ownList().filter(o => COOP[o.c][2] > o.hens.length); h += `<p class="hint">${o.length ? `New hens go to ${esc(o[0].n)} (${o[0].hens.length}/${COOP[o[0].c][2]}).` : 'You need a property with room in its coop.'}</p>` + HEN.map(H => row(img('hen', H.body), H.b, `Lays a ${I[H.egg].n.toLowerCase()} every ${fmtT(H.t)}. Level ${H.lv}.`, btn(fmt(H.p), 'hen:' + H.n, 'pay', !o.length || S.coins < H.p || lv('eggs') < H.lv))).join(''); }
     return [s.n, h];
@@ -1416,7 +1453,7 @@ const plotCrops = o => { const r = regAt(...o.at), t = r && r.things.find(t => t
 let guideTo = null;
 const skIcon = k => ({ mining: ['#9aa0a8', '#d8dde2'], smithing: [], wood: ['#9aa0a8', '#d8dde2'], craft: ['#b06be0', '#fff'], fishing: ['#2f8fe0', '#fff'], farming: ['#c8813c', '#ffc98a'], eggs: ['#fff', '#ffc81f'], cooking: ['#ff8a1f', '#ffe0b0'] }[k] || []);
 const ownList = () => Object.entries(S.own).map(([id, o]) => Object.assign(o, { id }));
-function unlockList(k) { const L = k === 'mining' ? ROCKS.map(r => [rockLv(r), rockName(r) + (canPick(r) ? '' : ` (${PICKS[PICKFOR[r]].name.toLowerCase()})`)]) : k === 'wood' ? TREES.map(t => [t[2], t[1]]) : k === 'fishing' ? FISH.map(f => [f[1], f[0]]) : k === 'farming' ? CROPS.map(c => [c[1], c[0]]) : k === 'eggs' ? HENS.map(h => [h[3], h[0]]) : k === 'forage' ? Object.values(FORAGE).flat().map(f => [f.lv, I[f.item].n]) : k === 'lawn' ? [[1, 'Every tile of lawn pays XP and coins'], [1, 'Bigger decks cut wider']] : k === 'agility' ? [[1, 'Cross the highway and river for a growing prize']] : R.filter(r => r.sk === k).map(r => [r.lv, I[r.out].n]); return L.sort((a, b) => a[0] - b[0]).map(([l, n]) => `<span class="${l <= lv(k) ? 'ok' : ''}"><b>${l}</b> ${n}</span>`).join(''); }
+function unlockList(k) { const L = k === 'mining' ? ROCKS.map(r => [rockLv(r), rockName(r) + (canPick(r) ? '' : ` (${PICKS[PICKFOR[r]].name.toLowerCase()})`)]) : k === 'wood' ? TREES.map(t => [t[2], t[1] + (canAxe(t[0]) ? '' : ` (${LV.axe[AXEFOR[t[0]]].name.toLowerCase()})`)]) : k === 'fishing' ? FISH.map(f => [f[1], f[0] + (S.tools.rod >= rodFor(f[1]) ? '' : ` (${LV.rod[rodFor(f[1])].name.toLowerCase()})`)]) : k === 'farming' ? CROPS.map(c => [c[1], c[0]]) : k === 'eggs' ? HENS.map(h => [h[3], h[0]]) : k === 'forage' ? Object.values(FORAGE).flat().map(f => [f.lv, I[f.item].n]) : k === 'lawn' ? [[1, 'Every tile of lawn pays XP and coins'], [1, 'Bigger decks cut wider']] : k === 'agility' ? [[1, 'Cross the highway and river for a growing prize']] : R.filter(r => r.sk === k).map(r => [r.lv, I[r.out].n]); return L.sort((a, b) => a[0] - b[0]).map(([l, n]) => `<span class="${l <= lv(k) ? 'ok' : ''}"><b>${l}</b> ${n}</span>`).join(''); }
 function garage() {
   let h = ''; if (!S.hasMower) h += row(img('mower'), 'Push mower', 'Cuts one tile wide. No fuel needed.', btn('120', 'buymower', 'pay', S.coins < 120));
   if (!S.hasTractor) return h + row(img('tractor'), 'Old tractor', 'Rusty, slow and yours. Mows wide and takes 48 upgrades.', btn('650', 'buytractor', 'pay', S.coins < 650)) + '<p class="hint">Mowing jobs from the board are the quickest way to earn one.</p>';
@@ -1424,11 +1461,19 @@ function garage() {
   return h + Object.entries(UP).map(([k, [nm, d, L]]) => { const t = S.up[k] || 0, x = L[t]; return row(`<b class="lvl">${t}/${L.length}</b>`, nm + ': ' + (x ? x[0] : L[L.length - 1][0]), d + `<i class="pips">${L.map((_, i) => `<i class="${i < t ? 'on' : ''}"></i>`).join('')}</i>`, x ? btn(fmt(x[1]), 'up:' + k, 'pay', S.coins < x[1]) : '<small>Maxed</small>'); }).join('');
 }
 
-function openPanel(k, arg) { hideMenu(); const other = ui.open !== k; if (other) { ui.tab = null; ui.q = ''; } if (k !== 'talk') ui.line = null; ui.open = k; ui.arg = arg; ui.sel = null; $('panel').classList.add('on'); document.body.classList.add('po'); drawPanel(); if (other) $('pbody').scrollTop = 0; }
-function closePanel() { ui.open = null; $('panel').classList.remove('on'); document.body.classList.remove('po'); if (document.activeElement) document.activeElement.blur(); }
+// Back: the trail of panels you tapped through. Opening one from the world, the bar or a key starts a new trail.
+let trail = [], tapIn = false; for (const e of ['pointerdown', 'click']) document.addEventListener(e, e => { tapIn = !!(e.target.closest && e.target.closest('#panel')); }, true); addEventListener('keydown', () => { tapIn = false; }, true);
+const plainTitle = () => { const t = $('ptitle').firstChild; return t ? t.textContent.trim() : ''; };
+function openPanel(k, arg) {
+  hideMenu(); const other = ui.open !== k, at = trail.findIndex(p => p.open === k);
+  if (!ui.open || !tapIn) trail = []; else if (other) { if (at >= 0) trail.length = at; else trail.push({ open: ui.open, arg: ui.arg, tab: ui.tab, q: ui.q, sel: ui.sel, line: ui.line, top: $('pbody').scrollTop, n: plainTitle() }); }
+  if (other) { ui.tab = null; ui.q = ''; if ($('panel').contains(document.activeElement)) document.activeElement.blur(); } if (k !== 'talk') ui.line = null; ui.open = k; ui.arg = arg; ui.sel = null; $('panel').classList.add('on'); document.body.classList.add('po'); drawPanel(); if (other) $('pbody').scrollTop = 0;
+}
+function goBack() { const p = trail.pop(); if (!p) return closePanel(); if (document.activeElement) document.activeElement.blur(); Object.assign(ui, { open: p.open, arg: p.arg, tab: p.tab, q: p.q, sel: p.sel, line: p.line }); drawPanel(); $('pbody').scrollTop = p.top; }
+function closePanel() { ui.open = null; trail = []; $('panel').classList.remove('on'); document.body.classList.remove('po'); if (document.activeElement) document.activeElement.blur(); }
 function drawPanel() {
   if (!ui.open) return; const typing = document.activeElement && $('panel').contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName); if (typing) return;
-  const [t, h, f] = PANELS[ui.open](ui.arg); $('ptitle').innerHTML = t; $('pcoins').innerHTML = ED.on ? '' : coin(S.coins); $('pbody').innerHTML = h; $('pfoot').innerHTML = f || '';
+  const [t, h, f] = PANELS[ui.open](ui.arg); $('ptitle').innerHTML = t; $('pcoins').innerHTML = ED.on ? '' : coin(S.coins); $('pbody').innerHTML = h; $('pfoot').innerHTML = f || ''; $('pback').innerHTML = trail.length ? btn(`<i></i>Back to ${esc(trail[trail.length - 1].n)}`, 'back') : '';
   document.querySelectorAll('#panel canvas.face').forEach(c => face(c, c.dataset.bot ? bots.find(b => b.name === c.dataset.bot).look : ui.arg.look, false));
   if ($('wmap')) drawWorldMap($('wmap')); if ($('chatlog')) $('chatlog').scrollTop = 1e6;
 }
@@ -1447,7 +1492,7 @@ async function saveFile(name, text) { try { if (framed && DL) { await DL.save({ 
 
 /* ---------- every button in the interface lands here */
 const ACT = {
-  close: closePanel, tab: t => { ui.tab = ui.open === 'skills' && ui.tab === t ? null : t; }, sel: id => ui.sel = ui.sel === id ? null : id, use: useItem, open: (k, a) => openPanel(k, a || ui.arg), track: k => S.track = k,
+  close: closePanel, back: goBack, tab: t => { ui.tab = ui.open === 'skills' && ui.tab === t ? null : t; }, sel: id => ui.sel = ui.sel === id ? null : id, use: useItem, open: (k, a) => openPanel(k, a || ui.arg), track: k => S.track = k,
   buy: (id, n) => { n = +n; const c = buyPrice(id) * n; if (S.coins < c) return; S.coins -= c; give(id, n, 1); sfx('coin'); log(`Bought ${n > 1 ? n + ' ' : ''}${I[id].n.toLowerCase()}.`); ev('buy', id, n); if (I[id].tool && S.tools[I[id].tool] < I[id].tier && lv(I[id].sk) >= I[id].lv) useItem(id); },
   sell: (id, n, s) => { n = Math.min(+n, inBag(id)); if (!n) return; const c = sellPrice(id, s) * n; take(id, n); pay(c); ev('sell', id, n); log(`Sold ${n > 1 ? n + ' ' : ''}${I[id].n.toLowerCase()} for ${fmt(c)}.`); },
   sellall: s => { let c = 0; for (const [id, n] of S.bag.slice()) if (!S.fav[id] && SHOPS[s].love[I[id].k] && !I[id].tool && !I[id].hat && !I[id].set) { c += sellPrice(id, s) * n; take(id, n); ev('sell', id, n); } pay(c); log(`Sold the lot for ${fmt(c)}.`); },
@@ -1557,7 +1602,7 @@ function mood(ms) { // called every frame; plans a third of a second ahead
 const DRAFTS = 'pickandplow.levels', clone = o => JSON.parse(JSON.stringify(o));
 const PAINT = {
   Ground: [['.', 'Grass'], [';', 'Meadow'], [',', 'Lawn'], [':', 'Path'], ['#', 'Road'], ['+', 'Paving'], ['s', 'Sand'], ['r', 'Rock'], ['f', 'Soil'], ['~', 'Water'], ['=', 'Bridge'], ['w', 'Snow'], ['m', 'Marsh']],
-  Trees: [['T', 'Elm'], ['P', 'Pine'], ['O', 'Oak'], ['W', 'Willow'], ['M', 'Maple'], ['C', 'Cherry'], ['A', 'Palm'], ['B', 'Bluegum'], ['H', 'Hedge'], ['K', 'Cactus']],
+  Trees: [['T', 'Elm'], ['P', 'Pine'], ['O', 'Oak'], ['W', 'Willow'], ['M', 'Maple'], ['C', 'Cherry'], ['A', 'Palm'], ['B', 'Bluegum'], ['D', 'Goldleaf'], ['H', 'Hedge'], ['K', 'Cactus']],
   Rocks: [['1', 'Copper'], ['2', 'Tin'], ['3', 'Iron'], ['4', 'Coal'], ['5', 'Silver'], ['6', 'Gold'], ['7', 'Cobalt'], ['8', 'Titanium'], ['9', 'Tungsten'], ['0', 'Starmetal'], ['G', 'Gems'], ['S', 'Stone'], ['a', 'Rock salt'], ['j', 'Jade'], ['o', 'Obsidian'], ['n', 'Sunstone'], ['x', 'Meteorite'], ['^', 'Crag']],
   Extras: [['b', 'Berries'], ['u', 'Mushrooms'], ['y', 'Flowers'], ['h', 'Shells'], ['$', 'Red X'], ['%', 'Fishing'], ['F', 'Fence'], ['i', 'Lamp']],
 };
@@ -1735,7 +1780,7 @@ function render(T, dt) {
   if (started && !f) {
     const h = groundY(me.x, me.y), hy = me.hurt > 0 ? Math.sin((.9 - me.hurt) / .9 * Math.PI) * .9 : 0, sp = me.hurt > 0 ? me.hurt * 14 : 0; me.stride = lerp(me.stride || 0, me.walk ? 1 : 0, Math.min(1, dt * 10));
     if (S.veh === 2) drawTractor(me.x, h, me.y, turn(me, heading(me.ang), dt, 14), me.look, S.up, T, me.walk);
-    else { const a = turn(me, me.fa ?? 0, dt, 14); if (S.veh === 1) add('mower', base(me.x + Math.sin(a) * .75, h, me.y + Math.cos(a) * .75, a)); drawPerson(base(me.x, h + hy, me.y, a + sp), me.look, me.stride, me.path ? null : actKind(me.act), T, me.act && me.act.tool, 0, me.act ? clamp(me.act.t / (me.act.k === 'soil' ? .5 : me.act.k === 'craft' ? .75 : me.act.k === 'mine' ? pickGap(S.tools.pickaxe) : 1.15 - (me.act.k === 'chop' ? S.tools.axe : 2) * .07), 0, 1) : 0); if (me.act && me.act.k === 'fish') line3(me, me.act, h, a, T); }
+    else { const a = turn(me, me.fa ?? 0, dt, 14); if (S.veh === 1) add('mower', base(me.x + Math.sin(a) * .75, h, me.y + Math.cos(a) * .75, a)); drawPerson(base(me.x, h + hy, me.y, a + sp), me.look, me.stride, me.path ? null : actKind(me.act), T, me.act && me.act.tool, 0, me.act ? clamp(me.act.t / (me.act.k === 'soil' ? soilGap(me.act.job, S.tools[SOILTOOL[me.act.job]]) : me.act.k === 'craft' ? .75 : me.act.k === 'pick' ? .7 : pickGap(me.act.k === 'mine' ? S.tools.pickaxe : me.act.k === 'chop' ? S.tools.axe : me.act.k === 'fish' ? S.tools.rod : 2)), 0, 1) : 0); if (me.act && me.act.k === 'fish') line3(me, me.act, h, a, T); }
     if (me.path && me.path.length) { const [a, b] = me.path[me.path.length - 1]; add('ring', base(a, groundY(a, b) + .06, b, 0, .32 + Math.sin(T * 7) * .05)); }
   }
   if (f) { const h = .1 + alt * 6.5; (f.k === 'plane' ? drawPlane : drawHeli)(me.x, h, me.y, heading(f.a), T, true); for (let i = 0; i < 12; i++) { const c = 13, gx = Math.floor(me.x / c) + (i % 4) - 1, gy = Math.floor(me.y / c) + (i / 4 | 0) - 1, j = hash(gx, gy, 77); if (j < .42) add('cloud', base(gx * c + j * 20, 3 + j * 2, gy * c + hash(gx, gy, 78) * 9, j * 9, (.7 + j) * alt), WHITE); } }
@@ -1798,7 +1843,7 @@ function optionsAt(x, y, px, py) { // x,y = the ground point; px,py = the tap (a
       else if (t.t in STATION && hit(t.x + .5, t.y + .5, 1, .55)) o.push([{ smelter: 'Use the smelter', anvil: 'Use the anvil', stove: 'Cook', bench: 'Use the workbench', board: 'Read the job board', chest: 'Open your bank', well: 'Drink', sign: 'Read the sign', statue: 'Look at the statue' }[t.t], () => walkTo(t.x, t.y, true, () => { if (t.t === 'chest') openPanel('bank'); else if (t.t === 'board') openPanel('board'); else if (t.t === 'well') { log('Cool, clear water.'); sfx('water'); } else if (t.t === 'sign' || t.t === 'statue') { log(t.text); floatText(t.x + .5, t.y + .5, 1.3, t.text.slice(0, 44), '#fff'); } else openPanel('craft', t.t); })]);
     }
   }
-  const res = (a, b) => { const q = objAt(a, b); if (!q) return false; const [k, id] = q, n = { tree: () => 'Chop ' + TREE[id].n.toLowerCase(), rock: () => 'Mine ' + rockName(id).toLowerCase() + (canPick(id) ? '' : ` (needs ${PICKS[PICKFOR[id]].name.toLowerCase()})`), fish: () => 'Fish', forage: () => 'Pick ' + id, dig: () => 'Dig here' }[k]; if (!n) return false; if (isGone(a, b)) { o.push(['Growing back', () => log('Give it a moment to come back.')]); return true; } o.push([n(), () => walkTo(a, b, true, () => gather(a, b))]); return true; };
+  const res = (a, b) => { const q = objAt(a, b); if (!q) return false; const [k, id] = q, n = { tree: () => 'Chop ' + TREE[id].n.toLowerCase() + (canAxe(id) ? '' : ` (needs ${LV.axe[AXEFOR[id]].name.toLowerCase()})`), rock: () => 'Mine ' + rockName(id).toLowerCase() + (canPick(id) ? '' : ` (needs ${PICKS[PICKFOR[id]].name.toLowerCase()})`), fish: () => 'Fish', forage: () => 'Pick ' + id, dig: () => 'Dig here' }[k]; if (!n) return false; if (isGone(a, b)) { o.push(['Growing back', () => log('Give it a moment to come back.')]); return true; } o.push([n(), () => walkTo(a, b, true, () => gather(a, b))]); return true; };
   { let best = null, bd = 1e9; const H = { tree: [1.9, .5], rock: [.5, .46], forage: [.4, .42], fish: [.05, .55], dig: [.05, .5] }; for (let b = Y - 4; b <= Y + 4; b++) for (let a = X - 4; a <= X + 4; a++) { const q = objAt(a, b), h = q && H[q[0]]; if (!h) continue; const w = hit(a + .5, b + .5, isGone(a, b) ? .2 : h[0], h[1]); if (w && w < bd) { bd = w; best = [a, b]; } } if (best) res(...best); }
   if (gAt(X, Y) === G.soil) { const j = canFarm(X, Y) ? soilJob(X, Y) : null, s = S.soil[tkey(X, Y)]; o.unshift([j ? { till: 'Till the soil', sow: `Plant ${CROP[S.seed].n.toLowerCase()}`, water: `Water ${s && s.c ? CROP[s.c].n.toLowerCase() : ''}`, harvest: `Harvest ${s && s.c ? CROP[s.c].n.toLowerCase() : ''}` }[j] : 'Check the field', () => walkTo(X, Y, true, () => doSoil(X, Y))]); if (j === 'sow') o.splice(1, 0, ['Choose another seed', () => openPanel('seeds')]); }
   o.push(['Walk here', () => walkTo(X, Y, false)]); return o;
@@ -1819,7 +1864,7 @@ const keys = {};
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; } if (ED.on) return ED.key(e); if (!started || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); keys[k] = 1; audio();
   if (k.startsWith('arrow') || k === ' ') e.preventDefault(); if (e.repeat) return; const P_ = { b: 'bag', i: 'bag', k: 'skills', j: 'missions', m: 'map', c: 'collection' }[k]; if (P_) return ui.open === P_ ? closePanel() : openPanel(P_);
-  if (k === 'escape') { ui.open ? closePanel() : $('ctx').hidden ? openPanel('menu') : hideMenu(); } if (k === 'enter') { e.preventDefault(); openPanel('chat'); const i = $('sayin'); i && i.focus(); } if (k === 'f') toggleFull(); if (k === 't') setVeh(S.veh ? 0 : S.hasTractor ? 2 : S.hasMower ? 1 : 0);
+  if (k === 'escape') { ui.open ? goBack() : $('ctx').hidden ? openPanel('menu') : hideMenu(); } if (k === 'enter') { e.preventDefault(); openPanel('chat'); const i = $('sayin'); i && i.focus(); } if (k === 'f') toggleFull(); if (k === 't') setVeh(S.veh ? 0 : S.hasTractor ? 2 : S.hasMower ? 1 : 0);
   if (k === 'e' || k === ' ') { const d = [[0, -.9], [.9, 0], [0, .9], [-.9, 0]][me.dir]; let o = optionsAt(me.x + d[0], me.y + d[1]); if (o[0][0] === 'Walk here') for (let a = 0; a < 8 && o[0][0] === 'Walk here'; a++) o = optionsAt(me.x + Math.cos(a * .785) * 1.1, me.y + Math.sin(a * .785) * 1.1); if (o[0][0] !== 'Walk here') o[0][1](); }
 });
 addEventListener('keyup', e => delete keys[e.key.toLowerCase()]); addEventListener('blur', () => { for (const k in keys) delete keys[k]; });

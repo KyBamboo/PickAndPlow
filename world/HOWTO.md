@@ -35,7 +35,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 | `+` | paving | `C` | cherry | `6` | gold | `%` | fishing spot (in water) |
 | `s` | sand | `A` | palm | `7` | cobalt | `F` | fence |
 | `r` | bare rock | `B` | bluegum | `8` | titanium | `H` | hedge |
-| `f` | farm soil | | | `9` | tungsten | `K` | cactus |
+| `f` | farm soil | `D` | goldleaf | `9` | tungsten | `K` | cactus |
 | `w` | snow | | | `0` | starmetal | `^` | crag, blocks the way |
 | `m` | marsh | | | `G` | gems | `i` | lamp |
 | `~` | water | | | `S` | stone | `L` | river with logs (needs `lanes`) |
