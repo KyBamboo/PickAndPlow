@@ -9,6 +9,7 @@ REGION('2,2', {
   fish: "river",
   forage: {"berries":["Prickly pear"],"flowers":["Desert rose"]},
   relics: "Old coins",
+  crowd: 2,
   rows: [
     "........^ssssbs........::OM.......y..........sss",
     ".sssssssssssssssssb.b..::...............ssssssss",
@@ -16,9 +17,9 @@ REGION('2,2', {
     "ssssssssKssKsssssssssss:::......$..rKrrrrrssss^s",
     "ssssssKssss$ssssssssssss::s...T..arrarKrrrrassss",
     "ssssss$s^ssrsssssssss$ss::sssKsss^rrrrrrrrrrssss",
-    "sssssssrrr5rGyrrssssssys::ssssysssarrrrrrrrrasss",
+    "sssssssrrr5rGyrrssssssys::ssssssssarrrrrrrrrasss",
     ".sssssyrr6r6rGrrrssssKss::ssssssssrrrrrarrrrssss",
-    "..sssrrrrr5y6r6r5rssssss::sssssssKasrasnsasnsass",
+    "..sssrrrrr5y6r6r5rssssss::ssssssssasrasnsasnsass",
     "...srGyrr6r6rrrrr5rsssss::sssssssssssnsssnssssbs",
     "....Ar^rrrGr5rrrrrrsssss::sssssssssKssssssssKnsA",
     "T..5r6rrrr^rrrrrrrrrssss::ssssssssssnKAss^ssssss",
@@ -53,12 +54,13 @@ REGION('2,2', {
     "~~~~~~~~~~sssssssssssssss$ss$ssrrrGrrrGrGrrrs^^r",
     "~~~~~~~~~~^ssssssssK^^sssssssyssr6ryrGrGrrrsssAs",
     "~~~~~~~~~~yssssssssssssssssssssssrGr3rrrKrss^sss",
-    "~~~~~~~~~~s^Kssssssssbssssss~~~~~ssssrs^sssKssss",
-    "~~~~~~~~~~sssKssssss~~~~~%~~~~~~~~~~~~%ssssssshs",
-    "~~~~~~~~~~sss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssss~",
+    "~~~~~~~~~~~~~~~~~ssssbs~~~~~~~~~~ssssrs~~~~~~~~~",
+    "~~~~~~~~~~~~~%~~~~~~~~~~~~~%~~~~~~~~~~~~%~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
+  drops: [["the dry lake", 28, 32], ["the east dunes", 44, 20], ["Sunscald cove", 3, 37, "sea"]],
   things: [
     {"t":"house","x":29,"y":12,"w":5,"h":4,"shop":"gems","roof":"#ff8a1f"},
     {"t":"bench","x":36,"y":14},
@@ -66,9 +68,14 @@ REGION('2,2', {
     {"t":"chest","x":21,"y":16},
     {"t":"strip","x":39,"y":25},
     {"t":"heli","x":9,"y":28},
-    {"t":"npc","id":"dusty","n":"Dusty","x":32,"y":18,"look":{"seed":32,"pants":"#3f4a5a","skin":"#c98d5e","hair":"#d8a03f","shirt":"#ffb01f","trim":"#a5432a","hat":["brim","#9a6236","#4a2f1a"]},"say":["Gold is where you find it. Mostly under other rocks.","Do not hug the cactus. Every week, somebody."],"missions":["gold"],"shop":"gems","opts":[["How do I use rough gems?","Cut them at a workbench, then set them in silver or gold. Rings and amulets pay handsomely."]]}
+    {"t":"npc","id":"dusty","n":"Dusty","x":32,"y":18,"look":{"seed":32,"pants":"#3f4a5a","skin":"#c98d5e","hair":"#d8a03f","shirt":"#ffb01f","trim":"#a5432a","hat":["brim","#9a6236","#4a2f1a"]},"say":["Gold is where you find it. Mostly under other rocks.","Do not hug the cactus. Every week, somebody."],"missions":["gold","cactusclub","rubydrawer","ringsregulars"],"shop":"gems","opts":[["How do I use rough gems?","Cut them at a workbench, then set them in silver or gold. Rings and amulets pay handsomely."]],"fr":{"bd":"07-19","loves":["fire_opal","desert_rose","lemonade"],"likes":["Gems","Flowers","Food"],"hates":["Fish","Timber"],"day":["Hot. That is the news. Hot, with scattered hot.","That cactus has a birthday. We do not hug it. We sing from over here.","A lizard did push-ups at me. I did three back. He seemed satisfied.","Never dig at noon. Never dig near a noise. Never dig near a quiet, either.","Mirage at two o’clock. It is usually a lake. On Fridays it is a bakery.","I have sand in places I have only read about.","Everything out here is either sharp, asleep or worth money."],"rain":"Rain! Quick! Everything is going to bloom and then deny it!","heart":["I have started saving you the shady side of the rock.","I used to sell insurance. I told people about disasters all day. Then I came to the one place where nothing happens, ever, beautifully.","I had a piano. In the old life. I hear it out here at night. I think it is the wind. It is in B flat.","You know what I miss? Somebody saying, play that one again.","I sent for the piano. It is on a cart. It will have sand in it inside a week. Come by at sundown, and say it."],"letter":"Found it shining at me. I said, not me, friend. I know just who.","gift":{"rough_sapphire":1,"desert_rose":4}}},
+    {"t":"shaft","id":"sunscald","x":15,"y":16},
+    {"t":"prop","m":"mon_oasis","x":29,"y":7,"w":4,"h":4,"mon":"desertree"}
   ],
   missions: [
-    {"id":"gold","name":"All that glitters","giver":"dusty","time":"1 to 2 hours","intro":"I had a claim, a mule and a dream. I still have the mule. Help me strike it rich and I will split it.","steps":[{"do":"mine","what":"gem","n":20,"say":"Break open 20 gem rocks (Mining level 8).","at":"2,2,37,38"},{"do":"gain","what":"gold_ore","n":40,"say":"Mine 40 gold ore (Mining level 35).","at":"2,2,11,11"},{"do":"gain","what":"gold_bar","n":30,"say":"Smelt 30 gold bars (Smithing level 35).","at":"0,0,19,22"},{"do":"make","what":"topaz_ring","n":3,"say":"Make 3 topaz rings (Crafting level 26).","at":"2,2,36,15"},{"do":"bring","what":"topaz_ring","n":3,"say":"Bring the rings to Dusty.","thanks":"One for me, two for the mule."}],"reward":{"coins":8000,"xp":{"mining":8000,"craft":5000},"items":{"cowboy_hat":1}}}
+    {"id":"gold","name":"All that glitters","giver":"dusty","time":"about 15 minutes","h":0.23,"intro":"I had a claim, a mule and a dream. I still have the mule. Help me strike it rich and I will split it.","steps":[{"do":"mine","what":"gem","n":20,"say":"Break open 20 gem rocks (Mining level 8).","at":"2,2,37,38"},{"do":"gain","what":"gold_ore","n":40,"say":"Mine 40 gold ore (Mining level 35).","at":"2,2,11,11"},{"do":"gain","what":"gold_bar","n":30,"say":"Smelt 30 gold bars (Smithing level 35).","at":"0,0,19,22"},{"do":"make","what":"topaz_ring","n":3,"say":"Make 3 topaz rings (Crafting level 26).","at":"2,2,36,15"},{"do":"bring","what":"topaz_ring","n":3,"say":"Bring the rings to Dusty.","thanks":"One for me, two for the mule."}],"reward":{"coins":8000,"xp":{"mining":8000,"craft":5000},"items":{"cowboy_hat":1}}},
+    {"id":"cactusclub","name":"Cactus club","giver":"dusty","time":"about 55 minutes","h":0.9,"hearts":1,"lv":{"forage":50,"mining":35},"intro":"We meet on Thursdays. Me and the big one, and a couple of small ones. It is mostly standing. You would be good at it.","steps":[{"do":"forage","what":"prickly_pear","n":300,"say":"Pick 300 prickly pears."},{"do":"dig","n":80,"say":"Dig up 80 red X marks."},{"do":"mine","what":"gem","n":120,"say":"Break 120 gem rocks."},{"do":"forage","what":"desert_rose","n":55,"say":"Pick 55 desert roses."},{"do":"mine","what":"gold_ore","n":290,"say":"Mine 290 gold ore. Try Dusty Gulch."},{"do":"talk","what":"dusty","n":1,"say":"Go back to Dusty.","opt":"I stood very still","thanks":"You did. A lizard went up you. That is the initiation. It does not go up just anybody. It went up a banker once and came straight back down."}],"reward":{"coins":65000,"xp":{"forage":43000,"mining":18000},"items":{"cactus_pot":2}},"done":"You are a member. There is a card. It is a leaf. It is sharp."},
+    {"id":"rubydrawer","name":"A drawer of rubies","giver":"dusty","time":"about 4 hours","h":3.87,"hearts":3,"after":"cactusclub","lv":{"mining":70,"craft":70},"intro":"I have this drawer. It is lined in velvet. I bought it when I was twenty-two, for the day when I would have something to put in it. I am fifty-eight. It is a very clean drawer.","steps":[{"do":"mine","what":"gem","n":350,"say":"Break 350 gem rocks."},{"do":"make","what":"garnet","n":55,"say":"Cut 55 garnets."},{"do":"make","what":"topaz","n":50,"say":"Cut 50 topazes."},{"do":"vein","n":2,"say":"Work out 2 big veins in the mines."},{"do":"heart","n":1,"say":"Break 1 mine heart, right at the bottom."},{"do":"dig","n":120,"say":"Dig up 120 red X marks."},{"do":"make","what":"opal","n":40,"say":"Cut 40 opals."},{"do":"cartload","n":600,"say":"Send 600 pieces up by mine cart."},{"do":"make","what":"ruby","n":35,"say":"Cut 35 rubies."},{"do":"crate","n":19,"say":"Break open 19 crates down in the mines."},{"do":"bring","what":"ruby","n":6,"say":"Bring 6 rubies to Dusty."},{"do":"talk","what":"dusty","n":1,"say":"Go back to Dusty.","opt":"Now shut it","thanks":"No. No, not yet. Look at them. They look like the last ten minutes of every day I ever had out here. All right. Now. Slowly. Listen to that. That is the sound of a drawer that is not waiting for anything."}],"reward":{"coins":340000,"xp":{"mining":210000,"forage":34000},"items":{"ruby_ring":1}},"done":"The drawer is full. He opens it on Thursdays, for the cactus."},
+    {"id":"ringsregulars","name":"Rings for the regulars","giver":"dusty","time":"about 4 hours","h":4.2,"hearts":4,"after":"rubydrawer","lv":{"mining":38,"smithing":35,"craft":42},"intro":"There are nine people who come out here every year. To this. To nothing, in the heat. They never say why. I thought, this year, I would give them something that says I noticed.","steps":[{"do":"mine","what":"silver_ore","n":650,"say":"Mine 650 silver ore. Try Stonejaw Peaks."},{"do":"make","what":"silver_bar","n":350,"say":"Smelt 350 silver bars."},{"do":"make","what":"amber_ring","n":70,"say":"Make 70 amber rings."},{"do":"make","what":"topaz_ring","n":70,"say":"Make 70 topaz rings."},{"do":"mine","what":"gold_ore","n":800,"say":"Mine 800 gold ore. Try Dusty Gulch."},{"do":"make","what":"gold_bar","n":350,"say":"Smelt 350 gold bars."},{"do":"dig","n":110,"say":"Dig up 110 red X marks."},{"do":"make","what":"opal_ring","n":60,"say":"Make 60 opal rings."},{"do":"pan","n":500,"say":"Pan 500 times at Dusty Gulch."},{"do":"auction","n":6,"say":"Win 6 lots at the auction."},{"do":"haggle","n":20,"say":"Talk 20 prices round in Gullhaven Market."},{"do":"make","what":"amethyst_ring","n":70,"say":"Make 70 amethyst rings."},{"do":"bug","n":130,"say":"Catch 130 bugs."},{"do":"bring","what":"opal_ring","n":9,"say":"Bring 9 opal rings to Dusty."},{"do":"talk","what":"dusty","n":1,"say":"Go back to Dusty.","opt":"Nine rings","thanks":"They all put them on. Nobody said a word. Then the old fellow at the end said, “My wife and I came here the year that she could still walk.” And then the next one started. We were up all night. I never knew. I never thought to ask."}],"reward":{"coins":250000,"xp":{"mining":110000,"forage":46000,"smithing":30000,"craft":27000},"items":{"diamond":1}},"done":"Nine rings. Ten chairs, next year."}
   ]
 });

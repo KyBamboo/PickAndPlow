@@ -1,18 +1,76 @@
 {
+  "id": "/",
   "name": "Pick & Plow",
   "short_name": "Pick & Plow",
-  "description": "Mine, farm, mow, fish and fly across a bright 3D world seen from above.",
+  "description": "Mine, farm, mow, fish, fly and launch rockets across a bright 3D world seen from above. Free, and it works offline.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#5cc6f7",
   "theme_color": "#1f8040",
-  "categories": ["games"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/shot-wide-1.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Harrow Green, where you start"
+    },
+    {
+      "src": "icons/shot-wide-2.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "A rocket leaving the pad at Gantry Point"
+    },
+    {
+      "src": "icons/shot-phone-1.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Harrow Green on a phone"
+    },
+    {
+      "src": "icons/shot-phone-2.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Rocket Hop, one of the mini games"
+    },
+    {
+      "src": "icons/shot-phone-3.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "One-hand mode"
+    }
   ]
 }

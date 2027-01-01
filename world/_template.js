@@ -3,8 +3,9 @@ REGION('4,1', {
   name: "New Place",
   blurb: "One line shown when a player first arrives.",
   c: "#8fdc6a",                       // colour on the map before anyone visits
-  music: "green",                     // green farm pine meadow snow peaks marsh bay desert cross gantry
-  fish: "river",                      // river, sea, marsh or ice
+  music: "green",                     // green farm pine meadow snow peaks marsh bay desert cross rail rapids gantry city harbor, and more in HOWTO.md
+  crowd: 3,                           // how many computer players the place usually has, 0 to 12
+  fish: "river",                      // river, sea, marsh, ice or falls
   forage: { berries: ["Blackberry"], flowers: ["Daisy"], mushrooms: ["Button mushroom"] },
   relics: "Old coins",                // which set the red X marks favour
   rows: [
@@ -62,10 +63,11 @@ REGION('4,1', {
     { t: "house", x: 21, y: 20, w: 5, h: 4, shop: "general", roof: "#e0483f", wall: "#fff4e0" },
     { t: "sign", x: 28, y: 26, text: "Welcome to New Place." },
     { t: "npc", id: "newbie", n: "Someone", x: 30, y: 26, look: { seed: 1, skin: "#f0c090", hair: "#4a2f1a", shirt: "#2f8fe0", pants: "#3f4a5a" },
-      say: ["Hello!"], opts: [["What is this place?", "Brand new. You are the first."]], missions: ["newplace"] }
+      say: ["Hello!"], opts: [["What is this place?", "Brand new. You are the first."]], missions: ["newplace"],
+      fr: { bd: "06-01", loves: ["honey_cake"], likes: ["Food"], hates: ["Ores"], day: ["One line for each day of the week."], rain: "Wet today.", heart: ["2 hearts", "4 hearts", "6 hearts", "8 hearts", "10 hearts"], letter: "A letter at 4 hearts.", gift: { honey_cake: 1 } } }
   ],
   missions: [
-    { id: "newplace", name: "First visitor", giver: "newbie", time: "10 minutes", intro: "We could use some iron.",
+    { id: "newplace", name: "First visitor", giver: "newbie", time: "about 10 minutes", h: 0.17, intro: "We could use some iron.",
       steps: [
         { do: "gain", what: "iron_ore", n: 10, say: "Mine 10 iron ore." },
         { do: "bring", what: "iron_ore", n: 10, say: "Bring it to Someone.", thanks: "Perfect." }

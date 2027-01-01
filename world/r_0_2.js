@@ -8,7 +8,9 @@ REGION('0,2', {
   c: "#8fae5a",
   fish: "marsh",
   forage: {"mushrooms":["Toadstool","Glowcap","Morel","Truffle","Starspore"],"berries":["Elderberry"],"flowers":["Iris"]},
+  bugs: ["Reed dragonfly", "Emerald darner"],
   relics: "Radio parts",
+  crowd: 1,
   rows: [
     "^^mmmmr^r^rrrmmmmmmWmm:::mmummmmmB......^^.^....",
     "^^mjWmjrTrrrrmWmmWummmm::mmummmWm........^.j....",
@@ -31,14 +33,14 @@ REGION('0,2', {
     "^^..W~~~~~~~~~~~~~~mmmmm:::::::mmmmmmmmmmmmmmumW",
     "^^mbmm~~~~~~~~~~~~~mmmm:::m::::::myuymmmmmm:::::",
     "^^mmmm....~~====~mmmmmm::mmmm:::::::::::::::::::",
-    "^^mmm.....mm==:::::::mm::mm:::::::::::::::::mmmm",
-    "^^mmm....mmmmmm:::::::::::::::::::::::mmWmmmWmmm",
+    "::::::::::::==:::::::mm::mm:::::::::::::::::mmmm",
+    "::::::::::::mmm:::::::::::::::::::::::mmWmmmWmmm",
     "^^mWW....m$mmmmmmmBm::::::::m...mmm:::mmWmmmmmbm",
     "^^mmm.WW$mmmmmmmmmmmmmm::WmmWW..mmmmmmmmmmmmmmmm",
-    "^^mmm..uummmmmmmbmmmmmm::mmmW.W.WmWmmmmmmmmmmmmm",
+    "^^mmm..uummmmmmmbmmmmmm::mmmW.W.mmmmmmmmmmmmmmmm",
     "^^mmmmmmmummmmmmmmmmmmm::mmmmmmmmmmmmmmummmmWmmu",
-    "^^mmmWmmWyWWmmmmm...mm:::mmmmmWmmmmbmmmmmmmmmmms",
-    "^^mmmWmmmWmmmmWm.....m::mmmmmmmmummmmmmmmmmmWmss",
+    "^^mmmWmmWyWWmmmmm...mm:::mmmmmWmmmmmmmmmmmmmmmms",
+    "^^mmmWmmmWmmmmWm.....m::mmmmmmmmmmmmmmmmmmmmWmss",
     "^^mmmmmmmmmmmmmm.W...m:=%~mmmmmmmmmmmmmmmmmmmsss",
     "^^WmummWmmmmmmmW.W..~%==~~%~~~mWmmmmmmmmmmmmWssA",
     "^^mmmmmmmmmmmmmm....~~==~~~~%%%~~mmmmmmmmmmmmhs~",
@@ -59,15 +61,20 @@ REGION('0,2', {
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
+  drops: [["the reed road", 23, 22], ["the deep marsh", 11, 34]],
   things: [
     {"t":"house","x":28,"y":13,"w":4,"h":4,"shop":"general","roof":"#7a6a3f","wall":"#d8c8a0"},
     {"t":"stove","x":34,"y":15},
     {"t":"board","x":37,"y":16},
     {"t":"chest","x":24,"y":15},
     {"t":"heli","x":40,"y":30},
-    {"t":"npc","id":"silas","n":"Old Silas","x":32,"y":20,"look":{"seed":32,"pants":"#3f4a5a","skin":"#f0c090","hair":"#e8e0d0","shirt":"#6b8a5a","trim":"#4a3428","hat":["brim","#9a6236","#4a2f1a"]},"say":["Mind your boots. The marsh keeps them.","I had a radio once. It is out there somewhere. In pieces."],"missions":["swamp"],"opts":[["What is worth picking?","Glowcaps, truffles, and starspores if you have the nose for it."]]}
+    {"t":"npc","id":"silas","n":"Old Silas","x":32,"y":20,"look":{"seed":32,"pants":"#3f4a5a","skin":"#f0c090","hair":"#e8e0d0","shirt":"#6b8a5a","trim":"#4a3428","hat":["brim","#9a6236","#4a2f1a"]},"say":["Mind your boots. The marsh keeps them.","I had a radio once. It is out there somewhere. In pieces."],"missions":["swamp","radiorust","signalhunt","mushroomradio"],"opts":[["What is worth picking?","Glowcaps, truffles, and starspores if you have the nose for it."]],"fr":{"bd":"11-19","loves":["klystron","mushroom_stew","starspore"],"likes":["Radio parts","Mushrooms","Food"],"hates":["Panned gold","Fruit"],"day":["Got a whole sentence last night. It said “and now the weather.” Then a frog sat on the wire.","The marsh keeps your boots. It is a fair trade for the quiet.","I can hear Gantry Point if I hold the kettle just so.","Glowcaps are out. You can read by them. I am on page six.","There is a heron who hates jazz. I am sorry, but he does.","I soldered my sleeve to the shelf again. I live here now.","Static is only the universe clearing its throat."],"rain":"Listen to it on the tin roof. That is the best program they ever made.","heart":["I tuned something in and thought, oh, I must tell them. That has not happened in a while.","I read the shipping news for thirty years. On the air. You would not know the face. You might know the voice.","One night I read out a name on the missing list, and it was one I knew. I finished the bulletin. Then I came here.","If I got her running again, I would not read the news. I would just say good night to everybody.","I said it last night. Good night, everybody. And somebody clicked twice. Somebody is out there. They clicked twice."],"letter":"Spare parts, still warm. Do not lick the big one.","gift":{"whip_antenna":1,"glowcap":6}}},
+    {"t":"prop","m":"mon_radio","x":32,"y":24,"w":4,"h":4,"mon":"radiorust"}
   ],
   missions: [
-    {"id":"swamp","name":"Swamp supper","giver":"silas","time":"40 minutes","intro":"Forty years I have eaten beans. Cook me something that used to be alive.","steps":[{"do":"forage","what":"@Mushrooms","n":25,"say":"Pick 25 mushrooms of any kind.","at":"0,2"},{"do":"gain","what":"raw_mudfish","n":15,"say":"Catch 15 mudfish (Fishing level 8).","at":"0,2,33,10"},{"do":"make","what":"mushroom_stew","n":6,"say":"Cook 6 mushroom stews (Cooking level 16).","at":"0,2,34,16"},{"do":"bring","what":"mushroom_stew","n":6,"say":"Bring 6 stews to Old Silas.","thanks":"I may cry. It is the steam."}],"reward":{"coins":1500,"xp":{"cooking":2500,"forage":2000},"items":{"vacuum_tube":1}}}
+    {"id":"swamp","name":"Swamp supper","giver":"silas","time":"about 10 minutes","h":0.17,"intro":"Forty years I have eaten beans. Cook me something that used to be alive.","steps":[{"do":"forage","what":"@Mushrooms","n":25,"say":"Pick 25 mushrooms of any kind.","at":"0,2"},{"do":"gain","what":"raw_mudfish","n":15,"say":"Catch 15 mudfish (Fishing level 8).","at":"0,2,33,10"},{"do":"make","what":"mushroom_stew","n":6,"say":"Cook 6 mushroom stews (Cooking level 16).","at":"0,2,34,16"},{"do":"bring","what":"mushroom_stew","n":6,"say":"Bring 6 stews to Old Silas.","thanks":"I may cry. It is the steam."}],"reward":{"coins":1500,"xp":{"cooking":2500,"forage":2000},"items":{"vacuum_tube":1}}},
+    {"id":"radiorust","name":"Radio Rustwater","giver":"silas","time":"about 13 hours","h":12.52,"hearts":5,"after":"signalhunt","lv":{"forage":45,"mining":18,"smithing":20,"fishing":40,"craft":15,"wood":15,"cooking":16},"mon":"radio","intro":"I said if I got her running again, I would only say good night to everybody. Well. I would need a mast. And parts. And somebody to hand me the pliers.","steps":[{"do":"dig","n":400,"say":"Dig 400 times for radio parts."},{"do":"mine","what":"iron_ore","n":1800,"say":"Mine 1,800 iron ore. Try Coalhand Yard."},{"do":"make","what":"iron_plate","n":400,"say":"Forge 400 iron plates."},{"do":"fish","what":"raw_glow_eel","n":1200,"say":"Catch 1,200 glow eels. For the valves. Do not ask."},{"do":"make","what":"steel_bar","n":800,"say":"Smelt 800 steel bars."},{"do":"make","what":"oak_plank","n":500,"say":"Saw 500 oak planks."},{"do":"liftoff","n":20,"say":"Launch 20 rockets, so I can test the range."},{"do":"chart","n":30,"say":"Chart 30 constellations at Aurora Station."},{"do":"forage","what":"glowcap","n":800,"say":"Pick 800 glowcaps."},{"do":"haggle","n":30,"say":"Talk 30 prices round in Gullhaven Market."},{"do":"recover","n":18,"say":"Bring back 18 rockets."},{"do":"make","what":"mushroom_stew","n":210,"say":"Cook 210 mushroom stew."},{"do":"bring","what":"quartz","n":60,"say":"Bring 60 quartz to Old Silas."},{"do":"talk","what":"silas","n":1,"say":"Go back to Old Silas.","opt":"You are on the air","thanks":"Good evening. This is Rustwater. The time is late, the wind is light, and there is a heron on the mast who still does not care for jazz. That is all. Good night, everybody."}],"reward":{"coins":1600000,"xp":{"rocket":520000,"forage":330000,"mining":190000,"smithing":170000},"items":{"small_radio_mast":1}},"done":"Radio Rustwater is on the air. It mostly says good night."},
+    {"id":"signalhunt","name":"Signal hunt","giver":"silas","time":"about 4 hours","h":4.01,"hearts":3,"lv":{"forage":60,"smithing":12,"mining":10,"fishing":40},"intro":"There is a voice under the static that only comes when it rains. She reads out numbers. Then she laughs, and she says, “I have lost my place again.” I have been trying to find the end of that list for six years.","steps":[{"do":"dig","n":170,"say":"Dig up 170 red X marks."},{"do":"make","what":"iron_plate","n":140,"say":"Forge 140 iron plates."},{"do":"chart","n":10,"say":"Chart 10 constellations at Aurora Station."},{"do":"fish","what":"raw_glow_eel","n":500,"say":"Catch 500 glow eels."},{"do":"liftoff","n":8,"say":"Launch 8 rockets from Gantry Point."},{"do":"make","what":"quartz","n":70,"say":"Cut 70 quartz."},{"do":"crate","n":20,"say":"Break open 20 crates down in the mines."},{"do":"recover","n":5,"say":"Bring back 5 rockets."},{"do":"forage","what":"truffle","n":130,"say":"Pick 130 truffles."},{"do":"bring","what":"quartz","n":30,"say":"Bring 30 quartz to Old Silas."},{"do":"talk","what":"silas","n":1,"say":"Go back to Old Silas.","opt":"Who is she?","thanks":"It is a bingo hall. In 1961. It went up, and it bounced off something, and it has only now come down. She gets to the end tonight. Sit. Listen. “Eighty-eight.” Listen to them all shout!"}],"reward":{"coins":220000,"xp":{"rocket":90000,"forage":52000,"mining":34000,"smithing":19000},"items":{"morse_key":1}},"done":"Somebody won a ham in 1961. You cheered."},
+    {"id":"mushroomradio","name":"Mushroom radio","giver":"silas","time":"about 4 hours","h":4.13,"hearts":4,"after":"signalhunt","lv":{"forage":78,"wood":12,"cooking":16},"intro":"They talk, you know. Under the ground. Tree to tree, by mushroom. It is only that nobody ever thought to plug in a speaker.","steps":[{"do":"forage","what":"button_mushroom","n":300,"say":"Pick 300 button mushrooms."},{"do":"forage","what":"morel","n":270,"say":"Pick 270 morels."},{"do":"bug","n":140,"say":"Catch 140 bugs."},{"do":"forage","what":"glowcap","n":260,"say":"Pick 260 glowcaps."},{"do":"forage","what":"truffle","n":180,"say":"Pick 180 truffles."},{"do":"giant","n":10,"say":"Fell 10 giant trees in Bigtree Hollow."},{"do":"make","what":"mushroom_stew","n":90,"say":"Cook 90 mushroom stew."},{"do":"stones","n":9,"say":"Play back a tune of 9 notes at the singing stones."},{"do":"dig","n":140,"say":"Dig up 140 red X marks."},{"do":"forage","what":"starspore","n":130,"say":"Pick 130 starspores."},{"do":"talk","what":"silas","n":1,"say":"Go back to Old Silas.","opt":"What are they saying?","thanks":"“Rain on Tuesday.” “Mind the badger.” “How is the little one?” “How is the little one?” It goes on for miles. They all ask it. They all pass it along. I do not know who the little one is. I had to take my headphones off for a bit."}],"reward":{"coins":220000,"xp":{"forage":150000,"wood":33000},"items":{"starspore":4}},"done":"The little one is a pine, up by Pinewhistle. It is doing well. They all know."}
   ]
 });

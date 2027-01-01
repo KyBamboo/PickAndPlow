@@ -8,17 +8,18 @@ REGION('1,0', {
   fish: "river",
   forage: {"mushrooms":["Button mushroom","Chanterelle","Morel"],"berries":["Elderberry","Blackberry"],"flowers":["Bluebell"]},
   relics: "Lost toys",
+  crowd: 4,
   rows: [
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "rrrrr...bP.....PP.PP.....P...........P.P........",
-    "rrrr.....b.....Pu.u.......b...........PP...O.D..",
-    "~rrP.............PT.......u.T....b.bPyP..u..O...",
-    "~~~D..O.......OyPP.......yO.P.....bPuPu...P.....",
-    "~~~~.P...P.T.....OPOP...OPPP.y...........yTP....",
-    "~~~~~O.....P.u..TP..PP......OP....T.......OP.P..",
-    "~~~~~~.O.PPP..O...P.PP..u...O.............P.PT.u",
-    "~~~~~~.P.O.....PPTO.D...T....y................P.",
+    "~~~~~^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^",
+    "~~~~~^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^",
+    "~~~~~...bP.....PP.PP....::...........P.P........",
+    "~~~~~....b.....Pu.u.....::b...........PP...O.D..",
+    "~~~~~............PT.....::u.T....b.bPyP..u..O...",
+    "~~~~~.O.......OyPP......::O.P.....bPuPu...P.....",
+    "~~~~.P...P.T.....OPOP...::PP.y...........yTP....",
+    "~~~~~O.....P.u..TP..PP..::..OP....T.......OP.P..",
+    "~~~~~~.O.PPP..O...P.PP..::..O.............P.PT.u",
+    "~~~~~~.P.O.....PPTO.D...::...y................P.",
     "~~~~~~~..Ob....PTPP.b...::................u.P..P",
     "^~~~~~~....P....P.P.....::P..PP..........T;..PPP",
     "r^~~~~~~.......u...TP...::....O.......::.;;uT.PO",
@@ -29,7 +30,7 @@ REGION('1,0', {
     "PT.O~~~~~~P.u....;;;;...:::;;;;;;;;;;;::......P;",
     "POy.~~~~~~.......;u;;P..:::;;;;;;;;;;;::...P...M",
     "..P..~~~~~.......P;;;;...::;;;;;;;;;;;::.....b.b",
-    "^..T.~~~~~%u...O.;;;;;;T::::::::::::::::::T.P.P;",
+    "^..T.~~~~~.u...O.;;;;;;T::::::::::::::::::T.P.P;",
     "rrb.b~~~~~~..P....;;;;;P::::::::::::::::::.P..P;",
     "^rP..~~~~~~....P.TP.OT;TP::u;O;;;;;TbPu...P....;",
     "^rPPP%~%~~~...T..:::::::::::::::::::::::O......;",
@@ -58,17 +59,25 @@ REGION('1,0', {
     ";;;...T~~~~~~~...O..u..::.PPTbub...b.O.;;T;;;y..",
     ";;;OP;;~~~~~~~.........::...PP.P...PP..;;;;;;;;;"
   ],
+  courses: [
+    {"id":"river","n":"River Run","lv":1,"mul":1,"diff":0.02,"len":142,"line":[[52.5,9.5],[53.1,12.5],[54.1,15.5],[55.0,18.5],[55.6,21.5],[56.4,24.5],[57.3,27.5],[58.0,30.5],[58.4,33.5],[58.5,36.5],[58.5,39.5],[58.2,42.5],[57.8,45.5],[57.5,48.5],[57.3,51.5],[56.5,54.5],[55.3,57.5],[54.3,60.5],[52.9,63.3],[50.6,65.5],[48.9,67.6],[48.9,70.4],[49.3,73.0],[49.1,75.6],[48.7,78.5],[49.0,81.4],[51.5,83.8],[53.7,86.5],[55.5,89.4],[57.0,92.1],[58.6,94.6],[60.3,97.1],[62.5,99.0],[65.3,100.4],[67.2,102.5],[67.7,105.5],[68.2,108.5],[68.4,111.5],[67.9,114.3],[66.2,116.5],[63.5,118.0],[62.0,120.6],[61.2,123.5],[60.8,126.5],[61.0,129.5],[61.7,132.5],[63.1,135.5],[64.5,137.5]],"items":[["b",56.7,27.6,1.34],["l",57.1,39.4],["b",58.2,51.7,1.83],["b",50.2,65.2,2.25],["l",49.3,78.4],["b",56.3,92.6,1.0],["b",67.7,102.4,1.41],["l",67.3,113.9],["b",60.5,123.4,1.7]]}
+  ],
+  drops: [["the tall pines", 33, 6], ["the logging road", 24, 39]],
   things: [
     {"t":"house","x":28,"y":16,"w":5,"h":4,"shop":"timber","roof":"#4fa35a"},
     {"t":"bench","x":35,"y":18},
     {"t":"board","x":38,"y":18},
+    {"t":"dock","n":"Pinewhistle dock","x":10,"y":19,"wx":9,"wy":19},
     {"t":"stove","x":21,"y":20},
     {"t":"chest","x":41,"y":18},
     {"t":"heli","x":38,"y":9},
     {"t":"plot","id":"owl","name":"Owl Hollow","price":5200,"about":"A clearing deep in the pines. Quiet, apart from the owl.","x":37,"y":42,"ax":30,"ay":29,"aw":13,"ah":13,"hx":31,"hy":31,"cx":37,"cy":32},
-    {"t":"npc","id":"wren","n":"Wren","x":31,"y":22,"look":{"seed":31,"pants":"#3f4a5a","skin":"#c98d5e","hair":"#4a2f1a","shirt":"#1f7a4d","trim":"#e8c890","hat":["beanie","#ff7f5c","#fff"]},"say":["Plank it before you sell it. Nearly double.","Listen. That whistling is the pines. Probably."],"missions":["lumber"],"shop":"timber","opts":[["Which trees are worth it?","Oak, then maple. Cherry when you can. The bluegums out at Gantry Point are the best of all."]]}
+    {"t":"npc","id":"wren","n":"Wren","x":31,"y":22,"look":{"seed":31,"pants":"#3f4a5a","skin":"#c98d5e","hair":"#4a2f1a","shirt":"#1f7a4d","trim":"#e8c890","hat":["beanie","#ff7f5c","#fff"]},"say":["Plank it before you sell it. Nearly double.","Listen. That whistling is the pines. Probably."],"missions":["lumber","whistlewood","plankroad","ninetrees"],"shop":"timber","opts":[["Which trees are worth it?","Oak, then maple. Cherry when you can. The bluegums out at Gantry Point are the best of all."]],"fr":{"bd":"04-03","loves":["cherry_plank","wind_up_frog","bluebell"],"likes":["Timber","Lost toys","Flowers"],"hates":["Bars","Radio parts"],"day":["The pines have learned a new one. It is a bit show-off.","Count the rings. That one was a wet year. That one was a party.","I whistle at trees. They whistle back. It is not a relationship, it is just polite.","Sharp axe, short day. Blunt axe, long day and a limp.","I found a swing, up on the north side. Nobody lives there. Who hung the swing?","Moss is just the forest wearing socks.","Plank it! Sorry. I see a log and I have to say it."],"rain":"They do not whistle in the rain. They hum.","heart":["I carved you a squirrel. It came out as a potato. I think it is a very brave potato.","I was named after the bird. The bird was not consulted.","I hung the swing. I was seven. I had forgotten. I sat on it yesterday and remembered all of it at once.","I think I stayed because I was waiting for somebody to come and use the other side of it.","I put up a second swing. Do not make a thing of it. Just come and swing."],"letter":"It is a badger. You have to hold it upside down.","gift":{"cherry_plank":8,"bluebell":20}}}
   ],
   missions: [
-    {"id":"lumber","name":"Green lumber","giver":"wren","time":"40 minutes","intro":"Storm took the footbridge. I can rebuild it if you can cut it.","steps":[{"do":"gain","what":"pine_log","n":40,"say":"Cut 40 pine logs (Woodcutting level 8, bronze axe).","at":"1,0"},{"do":"make","what":"pine_plank","n":40,"say":"Saw 40 pine planks at a workbench.","at":"1,0,35,19"},{"do":"bring","what":"pine_plank","n":40,"say":"Bring the planks to Wren.","thanks":"Straight and dry. The bridge will outlive us both."},{"do":"gain","what":"oak_log","n":60,"say":"Now cut 60 oak logs for the beams (level 15).","at":"1,0"}],"reward":{"coins":6000,"xp":{"wood":3000,"craft":1500}}}
+    {"id":"lumber","name":"Green lumber","giver":"wren","time":"about 10 minutes","h":0.16,"intro":"Storm took the footbridge. I can rebuild it if you can cut it.","steps":[{"do":"gain","what":"pine_log","n":40,"say":"Cut 40 pine logs (Woodcutting level 8, bronze axe).","at":"1,0"},{"do":"make","what":"pine_plank","n":40,"say":"Saw 40 pine planks at a workbench.","at":"1,0,35,19"},{"do":"bring","what":"pine_plank","n":40,"say":"Bring the planks to Wren.","thanks":"Straight and dry. The bridge will outlive us both."},{"do":"gain","what":"oak_log","n":60,"say":"Now cut 60 oak logs for the beams (level 15).","at":"1,0"}],"reward":{"coins":6000,"xp":{"wood":3000,"craft":1500}}},
+    {"id":"whistlewood","name":"Whistle wood","giver":"wren","time":"about 35 minutes","h":0.61,"hearts":1,"lv":{"wood":8,"craft":8},"intro":"The wind has dropped, and they have gone quiet. I do not like it. I want to cut them some whistles, hang them up and see if they get the idea.","steps":[{"do":"chop","what":"pine_log","n":450,"say":"Cut 450 pine logs. Try Skyhook Summit."},{"do":"make","what":"pine_plank","n":200,"say":"Saw 200 pine planks."},{"do":"forage","what":"button_mushroom","n":180,"say":"Pick 180 button mushrooms."},{"do":"chop","what":"elm_log","n":210,"say":"Cut 210 elm logs. Try Hopper's Crossing."},{"do":"talk","what":"wren","n":1,"say":"Go back to Wren.","opt":"They have got the idea","thanks":"They have got it, and they have run off with it. That is not even one of ours. That is a waltz. Who taught them a waltz?"}],"reward":{"coins":3400,"xp":{"wood":3400,"craft":1800,"forage":1500},"items":{"pine_plank":30}},"done":"Pinewhistle Woods is in three-four time."},
+    {"id":"plankroad","name":"Plank road","giver":"wren","time":"about 4 hours","h":3.99,"hearts":2,"after":"whistlewood","lv":{"wood":38,"craft":25,"smithing":12,"mining":10},"intro":"There is a girl at the marsh who wants to come to school here, and she comes in with mud to her knees. Every day. She has never once been late. I want to build her a road.","steps":[{"do":"chop","what":"oak_log","n":700,"say":"Cut 700 oak logs. Try Bigtree Hollow."},{"do":"make","what":"oak_plank","n":230,"say":"Saw 230 oak planks."},{"do":"make","what":"iron_nails","n":170,"say":"Forge 170 iron nails."},{"do":"chop","what":"willow_log","n":700,"say":"Cut 700 willow logs. Try Rustwater Marsh."},{"do":"make","what":"willow_plank","n":230,"say":"Saw 230 willow planks."},{"do":"giant","what":"oak","n":5,"say":"Fell The King Oak 5 times."},{"do":"client","n":7,"say":"Mow 7 lawns for customers."},{"do":"cross","what":"rapids","n":90,"say":"Cross the Foamback rapids 90 times."},{"do":"parcel","n":15,"say":"Deliver 15 parcels from Gullhaven Airport."},{"do":"bring","what":"oak_plank","n":200,"say":"Bring 200 oak planks to Wren."},{"do":"talk","what":"wren","n":1,"say":"Go back to Wren.","opt":"She was early","thanks":"She was. She ran it. I heard her coming, all the way, like a stick on a fence. She has asked me what else you can make out of planks. I said, “Sit down. How long have you got?”"}],"reward":{"coins":100000,"xp":{"wood":46000,"lawn":29000,"trade":25000,"agility":17000},"items":{"witch_hat":1}},"done":"You can hear the plank road from the schoolhouse. Every morning. Running."},
+    {"id":"ninetrees","name":"Nine kinds of tree","giver":"wren","time":"about 4½ hours","h":4.29,"hearts":4,"after":"plankroad","lv":{"craft":86,"wood":86},"intro":"Every wood has a voice. Oak is a door. Pine is a boat. Willow says “hmm.” I want one of each, cut the same, hung in a row. I want to hear the whole family argue.","steps":[{"do":"make","what":"elm_plank","n":230,"say":"Saw 230 elm planks."},{"do":"make","what":"pine_plank","n":230,"say":"Saw 230 pine planks."},{"do":"make","what":"oak_plank","n":230,"say":"Saw 230 oak planks."},{"do":"make","what":"willow_plank","n":230,"say":"Saw 230 willow planks."},{"do":"make","what":"palm_plank","n":230,"say":"Saw 230 palm planks."},{"do":"make","what":"maple_plank","n":230,"say":"Saw 230 maple planks."},{"do":"make","what":"cherry_plank","n":230,"say":"Saw 230 cherry planks."},{"do":"giant","n":10,"say":"Fell 10 giant trees in Bigtree Hollow."},{"do":"parcel","n":14,"say":"Deliver 14 parcels. Good string is not cheap."},{"do":"client","n":5,"say":"Mow 5 lawns for customers."},{"do":"make","what":"bluegum_plank","n":230,"say":"Saw 230 bluegum planks."},{"do":"make","what":"goldleaf_plank","n":230,"say":"Saw 230 goldleaf planks."},{"do":"stones","n":8,"say":"Play back a tune of 8 notes at the singing stones."},{"do":"bug","n":140,"say":"Catch 140 bugs."},{"do":"talk","what":"wren","n":1,"say":"Go back to Wren.","opt":"Who won?","thanks":"Nobody. They went at it for an hour, all nine of them, and then the wind changed, and, by accident, for about as long as it takes to say it, they all agreed. Did you hear that? DID YOU HEAR THAT?"}],"reward":{"coins":610000,"xp":{"craft":160000,"wood":120000,"forage":62000,"trade":61000},"items":{"goldleaf_plank":6}},"done":"Nine planks on a string. On the right day, they get along."}
   ]
 });

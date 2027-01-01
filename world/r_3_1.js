@@ -5,7 +5,7 @@ REGION('3,1', {
   music: "cross",
   card: "Crossing card",
   c: "#a8d88a",
-  cross: {"s":34,"n":24},
+  cross: {"id":"highway","name":"Highway and log river","s":34,"n":24,"mul":1,"par":4.5,"prize":"blue_ribbon","tip":"Cars push you back. In the river, stand on the logs."},
   forage: {"flowers":["Bluebell","Tulip"],"berries":["Elderberry"]},
   relics: "Radio parts",
   lanes: [
@@ -18,6 +18,7 @@ REGION('3,1', {
     {"y":26,"k":"log","d":1,"v":2.6,"gap":8,"len":4.4,"x0":3,"x1":39},
     {"y":25,"k":"log","d":-1,"v":1.8,"gap":6,"len":2.7,"x0":3,"x1":39}
   ],
+  crowd: 7,
   rows: [
     "wwwww^^w^w...O.b......::w^^wwwwwwwww^wPwwwP~~~~~",
     ";wwww^........M.......::wwwwwwwwwPwwwwwwwww~~~~~",
@@ -41,8 +42,8 @@ REGION('3,1', {
     "T.T................O....::........TOy.......%~~~",
     "O.....T..:::............::...:::...T........~~~~",
     ".M...O....::............::yMM.::............~~~~",
-    "......++++++++++++++++++++++++++++++........~~~~",
-    "::::::++++++++++++++++++++++++++++++::......~~~~",
+    "......++++++++++++++++++++++++++++++..::::::====",
+    "::::::++++++++++++++++++++++++++++++::::::::====",
     "...++++++++++++++++++++++++++++++++++++.....~~~~",
     "^^^LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL^^^.y~~~~",
     "^^^LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL^^^..~~~~",
@@ -58,9 +59,9 @@ REGION('3,1', {
     "..y...++++++++++++++++++++++++++++++T..M.M..~~~~",
     "....b..M...........T::....T..........T..OT.T~~~~",
     ".....b..............::..............TT....O.~~~~",
-    ".....M..............::......O.MT...O..T.M.yT~~~~",
-    "::::::::::::::::::::::::::......y..........y~~~~",
-    "::::::::::::::::::::::::::......MO.T.T.TT...~~~~",
+    ".....M..............::.............O..T.M.yT~~~~",
+    "::::::::::::::::::::::::::.................y~~~~",
+    "::::::::::::::::::::::::::.......O.T.T.TT...~~~~",
     "......T......T..........::..TO.b.TT....O...M~~~~",
     ".......Ty...............::......yO....M.....~~~~",
     ".....b....T.............::.b.......Ty.......~~~~",
@@ -68,16 +69,23 @@ REGION('3,1', {
     "................M.......::...........y..O...~~~~",
     "T......T..b..M..T....B..::..y..s..........ss~~~~"
   ],
+  drops: [["Hopper's north field", 23, 5], ["Hopper's south field", 23, 44]],
   things: [
     {"t":"house","x":8,"y":16,"w":5,"h":4,"shop":"diner","roof":"#13b3b8"},
     {"t":"house","x":28,"y":16,"w":5,"h":4,"shop":"gems","roof":"#5a4fd0","wall":"#f0e8ff"},
     {"t":"board","x":16,"y":20},
     {"t":"chest","x":24,"y":20},
     {"t":"heli","x":36,"y":9},
-    {"t":"sign","x":23,"y":37,"text":"Cross on foot. Drag to steer. Longer streaks pay more."},
-    {"t":"npc","id":"pip","n":"Pip","x":17,"y":37,"look":{"seed":17,"pants":"#3f4a5a","skin":"#f0c090","hair":"#2f9b8f","shirt":"#13b3b8","trim":"#ffd23f","hat":["beanie","#ff7f5c","#fff"]},"say":["Wait for the truck. Always wait for the truck.","My record is forty-one in a row. I was late for lunch."],"missions":["cross"],"opts":[["How do I get across?","Drag your finger or use the arrow keys. Cars push you back. In the river, stand on the logs. Do not stand anywhere else."],["What do I win?","Coins and Crossing XP, more for every one in a row. Ten straight gets you a blue ribbon."]]}
+    {"t":"sign","x":23,"y":37,"open":"cross","text":"Cross on foot. Drag to steer. Longer streaks pay more."},
+    {"t":"sign","x":40,"y":21,"text":"East over the bridge: Neighbor Key, where the other players live."},
+    {"t":"npc","id":"pip","n":"Pip","x":17,"y":37,"look":{"seed":17,"pants":"#3f4a5a","skin":"#f0c090","hair":"#2f9b8f","shirt":"#13b3b8","trim":"#ffd23f","hat":["beanie","#ff7f5c","#fff"]},"say":["Wait for the truck. Always wait for the truck.","My record is forty-one in a row. I was late for lunch."],"missions":["cross","four","bigfrog","latelunch","fiveroads"],"opts":[["How do I get across?","Drag your finger or use the arrow keys. Cars push you back. In the river, stand on the logs. Do not stand anywhere else."],["What do I win?","Coins and Crossing XP, more for every one in a row. Ten straight gets you a blue ribbon."],["Are there other crossings?","Three. Trains at Coalhand Yard past the quarry, white water north of it, and ice at Floe Sound past Frostcap. All of them pay better. All of them are worse."]],"fr":{"bd":"05-23","loves":["blue_ribbon","sushi_roll","wind_up_frog"],"likes":["Lost toys","Food","City finds"],"hates":["Ores","Honey"],"day":["Forty-two! I got forty-two! And then a duck.","There is a truck driver who waves at me now. I think he is counting, too.","I ate lunch on the median. Very scenic. Very windy.","If you hesitate, you are paint. I say that with love.","The logs are faster on Thursdays. Nobody believes me.","I named the lanes. That one is Trevor. Trevor is trouble.","My doctor says I should slow down. My doctor has never seen me from the front."],"rain":"Wet road, long skid! Best day to watch, worst day to be me!","heart":["I told my mom about you. She said, “Do they also not look both ways?”","I used to not go out much. At all. For about two years. The first time I crossed this road I was not trying to win. I was trying to get to the other side.","There is a kid who watches from the bus stop. Every day. Never crosses. I think I know what that is.","The kid crossed. With me. One lane, then back. I have never been so proud of anybody in my LIFE.","Two lanes today! And they laughed! Take the stopwatch. It is broken. I stopped timing things. Turns out that you can just go across."],"letter":"Won it. Do not need it. You run funny and I like you.","gift":{"blue_ribbon":2,"sushi_roll":2}}},
+    {"t":"prop","m":"mon_frog","x":28,"y":37,"w":4,"h":4,"mon":"bigfrog"}
   ],
   missions: [
-    {"id":"cross","name":"Why did the farmer cross","giver":"pip","time":"30 minutes","intro":"To get to the other side, obviously. Now prove it.","steps":[{"do":"cross","n":1,"say":"Cross the highway and the river once, either way.","at":"3,1,20,30"},{"do":"cross","n":10,"say":"Make 10 more crossings.","at":"3,1,20,30"},{"do":"cross","n":30,"say":"Make 30 more crossings. Build a streak.","at":"3,1,20,30"},{"do":"talk","what":"pip","say":"Tell Pip.","opt":"Forty-one crossings","thanks":"You tied my record! Well, almost. Take the hat."}],"reward":{"coins":2500,"xp":{"agility":4000},"items":{"party_hat":1}}}
+    {"id":"cross","name":"Why did the farmer cross","giver":"pip","time":"about 20 minutes","h":0.37,"intro":"To get to the other side, obviously. Now prove it.","steps":[{"do":"cross","n":1,"say":"Cross the highway and the river once, either way.","at":"3,1,20,30"},{"do":"cross","n":10,"say":"Make 10 more crossings.","at":"3,1,20,30"},{"do":"cross","n":30,"say":"Make 30 more crossings. Build a streak.","at":"3,1,20,30"},{"do":"talk","what":"pip","say":"Tell Pip.","opt":"Forty-one crossings","thanks":"You tied my record! Well, almost. Take the hat."}],"reward":{"coins":2500,"xp":{"agility":4000},"items":{"party_hat":1}}},
+    {"id":"four","name":"Four for four","giver":"pip","after":"cross","time":"about 40 minutes","h":0.65,"intro":"Ten in a row. Every crossing. Road, rail, river and ice. Nobody has done it. I have a hat ready, in case.","steps":[{"do":"streak","what":"highway","n":10,"say":"Cross the highway and river 10 times in a row.","at":"3,1,20,34"},{"do":"streak","what":"rail","n":10,"say":"Cross the rail yard at Coalhand Yard 10 times in a row.","at":"-1,1,21,21"},{"do":"streak","what":"rapids","n":10,"say":"Cross the rapids at Foamback Gorge 10 times in a row.","at":"-1,0,21,21"},{"do":"streak","what":"floes","n":10,"say":"Cross the ice at Floe Sound 10 times in a row.","at":"4,0,23,22"},{"do":"talk","what":"pip","say":"Go and tell Pip.","opt":"Four for four","thanks":"The frog hat is yours. There is only one. Wear it across something."}],"reward":{"coins":80000,"xp":{"agility":40000},"items":{"frog_hat":1}},"done":"You have the frog hat. Nobody else ever will."},
+    {"id":"bigfrog","name":"The big frog","giver":"pip","time":"about 13 hours","h":12.97,"hearts":5,"after":"fiveroads","lv":{"mining":48,"craft":48},"mon":"frog","intro":"The kid at the bus stop drew something. It is a frog. A HUGE frog. It is standing in the road, and all of the cars have stopped, and everybody is just walking across. Can we build that? We can build that, right?","steps":[{"do":"cross","what":"highway","n":230,"say":"Cross the highway 230 times at Hopper's Crossing."},{"do":"streak","what":"highway","n":15,"say":"Cross the highway 15 times in a row without a bump."},{"do":"mine","what":"jade","n":1800,"say":"Mine 1,800 jade. It has to be green."},{"do":"cross","what":"rail","n":210,"say":"Cross Coalhand Yard 210 times."},{"do":"cross","what":"rapids","n":210,"say":"Cross the Foamback rapids 210 times."},{"do":"make","what":"emerald","n":130,"say":"Cut 130 emeralds."},{"do":"cross","what":"floes","n":180,"say":"Cross Floe Sound 180 times."},{"do":"cross","what":"lava","n":180,"say":"Cross the lava at Emberhorn 180 times."},{"do":"parcel","n":30,"say":"Deliver 30 parcels from Gullhaven Airport."},{"do":"sled","n":70,"say":"Ride 70 sled runs at Skyhook Summit."},{"do":"mine","what":"stone","n":1100,"say":"Mine 1,100 stone for the concrete."},{"do":"ticket","n":650,"say":"Win 650 tickets at Whirligig Pier."},{"do":"bring","what":"emerald","n":10,"say":"Bring 10 emeralds to Pip."},{"do":"talk","what":"pip","n":1,"say":"Go back to Pip.","opt":"The cars stopped","thanks":"They STOPPED. All of them. To look. And the kid just WALKED. All the way over. Did not even run. Turned round and waved at me from the other side. I have to go and sit in a bush for a minute."}],"reward":{"coins":1600000,"xp":{"agility":750000,"trade":270000,"mining":230000},"items":{"small_big_frog":1}},"done":"A big green frog stands at Hopper’s Crossing. Drivers slow down to look."},
+    {"id":"latelunch","name":"Late for lunch again","giver":"pip","time":"about 4 hours","h":3.91,"hearts":2,"lv":{"cooking":24,"fishing":10,"farming":16},"intro":"My mom says that if I am late for one more family lunch, she is going to hold it on the median. She is not joking. She has a folding table.","steps":[{"do":"cross","what":"highway","n":100,"say":"Cross the highway 100 times at Hopper's Crossing."},{"do":"cross","what":"rail","n":80,"say":"Cross Coalhand Yard 80 times."},{"do":"parcel","n":11,"say":"Deliver 11 parcels from Gullhaven Airport."},{"do":"cross","what":"rapids","n":70,"say":"Cross the Foamback rapids 70 times."},{"do":"make","what":"fish_tacos","n":70,"say":"Cook 70 fish tacos."},{"do":"sled","n":20,"say":"Ride 20 sled runs at Skyhook Summit."},{"do":"streak","what":"highway","n":12,"say":"Cross the highway 12 times in a row without a bump."},{"do":"cross","what":"floes","n":60,"say":"Cross Floe Sound 60 times."},{"do":"regatta","n":9,"say":"Finish 9 boat races."},{"do":"ticket","n":120,"say":"Win 120 tickets at Whirligig Pier."},{"do":"bring","what":"fish_tacos","n":16,"say":"Bring 16 fish tacos to Pip."},{"do":"talk","what":"pip","n":1,"say":"Go back to Pip.","opt":"You were on time","thanks":"I was EARLY. I was so early that nobody was there. So I set the table. And they all came round the corner, and they saw me sitting there, and my mom put down the potato salad and just STARED at me."}],"reward":{"coins":78000,"xp":{"agility":62000,"trade":21000,"boat":11000},"items":{"cowboy_hat":1}},"done":"Pip was early for lunch. It is in the family Bible."},
+    {"id":"fiveroads","name":"Five roads","giver":"pip","time":"about 4 hours","h":4.0,"hearts":4,"after":"latelunch","intro":"There are five really bad ones in the world, right? Five. I want to be good at all of them on the SAME DAY. I have trained. I have eaten a banana.","steps":[{"do":"cross","what":"highway","n":100,"say":"Cross the highway 100 times at Hopper's Crossing."},{"do":"streak","what":"rail","n":8,"say":"Cross Coalhand Yard 8 times in a row."},{"do":"sled","n":35,"say":"Ride 35 sled runs, to loosen the legs."},{"do":"cross","what":"rail","n":90,"say":"Cross Coalhand Yard 90 times."},{"do":"cross","what":"rapids","n":90,"say":"Cross the Foamback rapids 90 times."},{"do":"streak","what":"rapids","n":8,"say":"Cross the rapids 8 times in a row, dry."},{"do":"cross","what":"floes","n":80,"say":"Cross Floe Sound 80 times."},{"do":"streak","what":"floes","n":8,"say":"Cross Floe Sound 8 times in a row."},{"do":"cross","what":"lava","n":80,"say":"Cross the lava at Emberhorn 80 times."},{"do":"streak","what":"lava","n":8,"say":"Cross the lava 8 times in a row."},{"do":"talk","what":"pip","n":1,"say":"Go back to Pip.","opt":"How do your legs feel?","thanks":"What legs? I do not have legs. I have two noodles and a dream. FIVE. We did all FIVE. I want to do it again. I want to lie down. I want to do it again lying down."}],"reward":{"coins":210000,"xp":{"agility":190000},"items":{"frog_hat":1}},"done":"Five roads, one day, one banana."}
   ]
 });

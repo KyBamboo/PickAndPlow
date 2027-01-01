@@ -1,6 +1,6 @@
 // Pick & Plow service worker: installable, and every place you have visited works offline.
-const SHELL = 'shell-3', WORLD = 'world-1', KEEP = [SHELL, WORLD];
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'world/index.js'];
+const SHELL = 'shell-4', WORLD = 'world-1', KEEP = [SHELL, WORLD];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'world/index.js', 'fonts/lilita-one.woff2', 'fonts/nunito.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => !KEEP.includes(n)).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 const timeout = (p, ms) => new Promise((ok, no) => { setTimeout(no, ms, new Error('slow')); p.then(ok, no); });
@@ -16,7 +16,6 @@ async function level(req) { // level files carry ?v=<unix time>, so a saved one 
 }
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET') return;
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return e.respondWith(caches.open(SHELL).then(async c => (await c.match(e.request.url)) || fetch(e.request).then(r => { c.put(e.request.url, r.clone()); return r; })));
   if (u.origin !== location.origin) return;
   if (e.request.mode === 'navigate') return e.respondWith(fresh(e.request, 'index.html'));
   if (/\/world\/r_/.test(u.pathname)) return e.respondWith(level(e.request));

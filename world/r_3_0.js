@@ -9,17 +9,18 @@ REGION('3,0', {
   fish: "ice",
   forage: {"berries":["Cloudberry","Snowberry"],"flowers":["Edelweiss"],"mushrooms":["Blue parasol"]},
   relics: "Fossils",
+  crowd: 2,
   rows: [
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    ";wwwwPwwPwwwwwyPwwwwwwwwwwwwwwwwwwwwwwPwwwwwww~~",
-    "wwwwwwwPww^w^wwwwPwwwwwwwwPwPwwwwwwww^wwwwwwwy~~",
-    "wwwwwwywwwwP^^^P^wwwwwPwwwwwwwwwww^wwwwwwwww^w~~",
-    "wPwwwwwwPwrwwP^w^^wwwww^wwwwwwwwwwwwwwwwwwwwww~~",
-    "wwwwwPwr4rrrbrwwwwwwwwwwwwwP^w^wwwwwwwwwwwww^w~~",
-    "PPwww^r7rrr5rrrrww^wwwwwww^www^uwPwwwww^www^ww~~",
-    "wwww5rPrrr4r4rbr7wPw^wwwwwww^wwwbwwwwwwwwwwwww~~",
-    "wwwwrrr7rrrurrr7rw^w^^^wwwwwwPwbPwwwwwPwwPwwww~~",
+    "^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^^^",
+    ";wwwwPwwPwwwwwyPwwwwww::wwwwwwwwwwwwwwPwwwwwww~~",
+    "wwwwwwwPww^w^wwwwPwwww::wwPwPwwwwwwww^wwwwwwwy~~",
+    "wwwwwwywwwwP^^^P^wwwww::wwwwwwwwww^wwwwwwwww^w~~",
+    "wPwwwwwwPwrwwP^w^^wwww::wwwwwwwwwwwwwwwwwwwwww~~",
+    "wwwwwPwr4rrrbrwwwwwwww::wwwP^w^wwwwwwwwwwwww^w~~",
+    "PPwww^r7rrr5rrrrww^www::ww^www^uwPwwwww^www^ww~~",
+    "wwww5rPrrr4r4rbr7wPw^w::wwww^wwwbwwwwwwwwwwwww~~",
+    "wwwwrrr7rrrurrr7rw^w^^::wwwwwPwbPwwwwwPwwPwwww~~",
     "^^ww4r7r4r7rrr7rrwPwwP::~~~~~~~~ww^Pwwwwwwwww^~~",
     "wwwyr7rrr4rrrrr5Prwbww==~~~~~~~~~~wwwwwwwwwwww~~",
     "^uwPrrrrrrPr4rrr7wwww~==~~~~~~~~~~%~Pwwwwwwwww~~",
@@ -34,8 +35,8 @@ REGION('3,0', {
     "y;;;w^wwww^Pwwwwwwwwww::::ww:::wwww^wwwywwwwww~~",
     ";;;Pwwwwwwww^wwwwwwwww:::::::::wwPwwwwwwwPwwww~~",
     ";;;wwwwwwww^ww^wwwww^Pw:::::::::::::wPwwwww^w^~~",
-    "::::::::::::::ww^wwwwPwb::www:::::::::::wwwwwP~~",
-    "::::::::::::::::::::::::::::::::::::::::wwwwxw~~",
+    "::::::::::::::ww^wwwwPwb::www:::::::::::::::::==",
+    "::::::::::::::::::::::::::::::::::::::::::::::==",
     "wwwwww^^^Pww:::::::::::::::::::::wwwwwwwwwwwww~~",
     "wwPww^wwwwwwwwwwwuwwbwwP::wwywwwwwwwwwwwwwwww^~~",
     "wwwww^wwPwwwwwww^wwPwwww::wPwwwwwwwwwwwwwwwwww~~",
@@ -59,6 +60,7 @@ REGION('3,0', {
     "wwPwwwwwwwwwww........::wwPwwPwwwwwwwwwwPww~~~~~",
     "Pwwwwww^wwwww........T::Pwwwwywwwwwww$wPwww~~~~~"
   ],
+  drops: [["the sledding hill", 27, 31], ["the north snowfield", 40, 8]],
   things: [
     {"t":"house","x":27,"y":17,"w":5,"h":4,"shop":"fish","roof":"#5fb4e8"},
     {"t":"stove","x":34,"y":19},
@@ -66,9 +68,13 @@ REGION('3,0', {
     {"t":"chest","x":19,"y":21},
     {"t":"strip","x":11,"y":38},
     {"t":"heli","x":38,"y":28},
-    {"t":"npc","id":"ingrid","n":"Ingrid","x":30,"y":23,"look":{"seed":30,"pants":"#3f4a5a","skin":"#ffdcb8","hair":"#d8a03f","shirt":"#5fb4e8","trim":"#fff","hat":["beanie","#ff7f5c","#fff"]},"say":["Minus nine. Lovely day.","The char bite best when your nose is numb."],"missions":["cold"],"shop":"fish","opts":[["What bites here?","Ice char, and frost rays if you are good. Raw or grilled, I buy the lot."]]}
+    {"t":"npc","id":"ingrid","n":"Ingrid","x":30,"y":23,"look":{"seed":30,"pants":"#3f4a5a","skin":"#ffdcb8","hair":"#d8a03f","shirt":"#5fb4e8","trim":"#fff","hat":["beanie","#ff7f5c","#fff"]},"say":["Minus nine. Lovely day.","The char bite best when your nose is numb."],"missions":["cold","minusten","charandone","rayfriday"],"shop":"fish","opts":[["What bites here?","Ice char, and frost rays if you are good. Raw or grilled, I buy the lot."]],"fr":{"bd":"02-19","loves":["raw_frost_ray","cloudberry","wool_sweater"],"likes":["Fish","Berries","Goat goods"],"hates":["Fruit","Mine finds"],"day":["Minus eleven. I have undone a button.","I had a good conversation with a seal. He did most of it.","If the ice booms, that is only the lake turning over in bed.","Warm people talk a lot. I have noticed. You are quite warm.","Coffee freezes in four minutes. I drink it in three. It is a sport here.","Someone asked for ice in their drink. We laughed until spring.","The char are thinking today. You can feel it in the line."],"rain":"This is not weather. This is decoration.","heart":["I said good morning to you, and then I said a second thing. I do not usually say a second thing.","My mother fished this hole. Her mother did, too. It is a very old hole. You cannot see that by looking.","I went south, once, for a man. He was very nice. It was thirty degrees. I lay on the kitchen floor and thought about this.","He writes at midwinter, every year. I have a drawer. I have never known what to put.","I put: “It is minus nine. Lovely day.” He is coming to see what I mean by that. Will you help me find a second chair?"],"letter":"For your nose. It looked cold. I have been thinking about your nose.","gift":{"wool_scarf":1,"raw_frost_ray":4}}},
+    {"t":"shaft","id":"frostcap","x":14,"y":21}
   ],
   missions: [
-    {"id":"cold","name":"Cold snap","giver":"ingrid","time":"1 hour","intro":"The lodge is out of firewood and the pantry is bare. In that order.","steps":[{"do":"gain","what":"pine_log","n":60,"say":"Cut 60 pine logs for the stove.","at":"3,0"},{"do":"gain","what":"raw_ice_char","n":25,"say":"Catch 25 ice char (Fishing level 20, iron rod).","at":"3,0,28,14"},{"do":"make","what":"grilled_ice_char","n":25,"say":"Grill 25 ice char.","at":"3,0,34,20"},{"do":"bring","what":"grilled_ice_char","n":15,"say":"Bring 15 grilled char to Ingrid.","thanks":"Hot food! I had forgotten what steam looks like."}],"reward":{"coins":12000,"xp":{"fishing":5000,"cooking":3000},"items":{"beanie":1}}}
+    {"id":"cold","name":"Cold snap","giver":"ingrid","time":"about 10 minutes","h":0.15,"intro":"The lodge is out of firewood and the pantry is bare. In that order.","steps":[{"do":"gain","what":"pine_log","n":60,"say":"Cut 60 pine logs for the stove.","at":"3,0"},{"do":"gain","what":"raw_ice_char","n":25,"say":"Catch 25 ice char (Fishing level 20, iron rod).","at":"3,0,28,14"},{"do":"make","what":"grilled_ice_char","n":25,"say":"Grill 25 ice char.","at":"3,0,34,20"},{"do":"bring","what":"grilled_ice_char","n":15,"say":"Bring 15 grilled char to Ingrid.","thanks":"Hot food! I had forgotten what steam looks like."}],"reward":{"coins":12000,"xp":{"fishing":5000,"cooking":3000},"items":{"beanie":1}}},
+    {"id":"minusten","name":"Minus ten","giver":"ingrid","time":"about 55 minutes","h":0.9,"hearts":1,"lv":{"fishing":20,"forage":30,"wood":8,"cooking":20},"intro":"It has gone up to minus eight. I am wearing a T-shirt. I do not like it. I have a bad feeling about spring.","steps":[{"do":"fish","what":"raw_ice_char","n":400,"say":"Catch 400 ice char."},{"do":"forage","what":"cloudberry","n":220,"say":"Pick 220 cloudberries."},{"do":"chop","what":"pine_log","n":250,"say":"Cut 250 pine logs. Try Skyhook Summit."},{"do":"cross","what":"floes","n":45,"say":"Cross Floe Sound 45 times."},{"do":"make","what":"grilled_ice_char","n":80,"say":"Cook 80 grilled ice char."},{"do":"talk","what":"ingrid","n":1,"say":"Go back to Ingrid.","opt":"It is minus ten again","thanks":"Ahh. There it is. Do you feel that? In the teeth? That is the feeling of everything being where it should be. Button up. You look like a tourist."}],"reward":{"coins":20000,"xp":{"agility":11000,"forage":6400,"fishing":6000,"wood":4200},"items":{"raw_ice_char":20}},"done":"Minus ten. Lovely day."},
+    {"id":"charandone","name":"A hundred char and one","giver":"ingrid","time":"about 4 hours","h":4.05,"hearts":2,"after":"minusten","lv":{"fishing":52,"cooking":20,"mining":20,"craft":8,"wood":8},"intro":"My grandmother used to say that you may take a hundred from the hole, and then you must put one back. I have always done it. I never asked why. She is not here to ask. So I am asking the hole.","steps":[{"do":"fish","what":"raw_ice_char","n":500,"say":"Catch 500 ice char."},{"do":"make","what":"grilled_ice_char","n":90,"say":"Cook 90 grilled ice char."},{"do":"sled","n":35,"say":"Ride 35 sled runs at Skyhook Summit."},{"do":"cross","what":"floes","n":80,"say":"Cross Floe Sound 80 times."},{"do":"fish","what":"raw_frost_ray","n":500,"say":"Catch 500 frost rays."},{"do":"bigfish","n":35,"say":"Land 35 big fish at Marlin Deep."},{"do":"heart","n":2,"say":"Break 2 mine hearts, right at the bottom."},{"do":"make","what":"pine_plank","n":230,"say":"Saw 230 pine planks."},{"do":"salvage","n":35,"say":"Pick up 35 things drifting on the water."},{"do":"bring","what":"grilled_ice_char","n":80,"say":"Bring 80 grilled ice char to Ingrid."},{"do":"talk","what":"ingrid","n":1,"say":"Go back to Ingrid.","opt":"What did it say?","thanks":"It gave me one. I put the last fish back, and I was winding in, and there was something on the hook. A ring. My grandmother’s. She lost it in the hole when she was a girl. She never stopped feeding it. She was hoping it would trade."}],"reward":{"coins":150000,"xp":{"agility":52000,"fishing":45000,"mining":34000,"boat":21000},"items":{"fur_hat":1}},"done":"One hundred and one. The hole is square with the family."},
+    {"id":"rayfriday","name":"Frost ray Friday","giver":"ingrid","time":"about 4 hours","h":4.15,"hearts":4,"after":"charandone","lv":{"fishing":52,"cooking":52,"mining":45,"craft":26},"intro":"On Fridays, we do not talk. The whole ridge. We fish. It is very nice. Last Friday, somebody sneezed, and we all said, “Bless you,” and now, nobody knows what we are supposed to do.","steps":[{"do":"fish","what":"raw_frost_ray","n":500,"say":"Catch 500 frost rays."},{"do":"make","what":"grilled_frost_ray","n":90,"say":"Cook 90 grilled frost rays."},{"do":"mine","what":"cobalt_ore","n":750,"say":"Mine 750 cobalt ore. Try Frostcap Ridge."},{"do":"vein","n":3,"say":"Work out 3 big veins in the mines."},{"do":"mine","what":"coal_ore","n":500,"say":"Mine 500 coal. Try Copperhook Quarry."},{"do":"chart","n":11,"say":"Chart 11 constellations at Aurora Station."},{"do":"cross","what":"floes","n":80,"say":"Cross Floe Sound 80 times."},{"do":"make","what":"wool_sweater","n":12,"say":"Make 12 wool sweaters."},{"do":"bigfish","n":30,"say":"Land 30 big fish at Marlin Deep."},{"do":"sled","n":30,"say":"Ride 30 sled runs at Skyhook Summit."},{"do":"bring","what":"grilled_frost_ray","n":50,"say":"Bring 50 grilled frost rays to Ingrid."},{"do":"talk","what":"ingrid","n":1,"say":"Go back to Ingrid.","opt":"…","thanks":"…"}],"reward":{"coins":400000,"xp":{"agility":96000,"mining":92000,"fishing":65000,"rocket":52000},"items":{"raw_frost_ray":20}},"done":"Nobody said a word all day. It was the best conversation that anyone can remember."}
   ]
 });

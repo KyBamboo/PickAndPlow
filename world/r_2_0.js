@@ -8,20 +8,22 @@ REGION('2,0', {
   c: "#b8e86a",
   fish: "river",
   forage: {"flowers":["Lavender","Iris","Larkspur","Daisy"],"berries":["Gooseberry"]},
+  bugs: ["Cabbage butterfly", "Blue copper", "Swallowtail"],
   relics: "Old coins",
+  crowd: 1,
   rows: [
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "b;;;;;;by;y;;;;;;;;;D;;C;y;;;;;;;;;;;;;;;;;y;;y;",
-    "T;;;M;;y;;;;y;;;MC;;;C;M;;yC;;;M;;T;;M;;;;y;;;$;",
-    ".P;Mb;;;;;;;M;;D;;y;;;;;byT;;;;;C;;;;;;;;;;C;;;w",
-    "..;;;yyb;;;;;CM;;;;;;;;;;;M;;;M;;b;;;;;;;;;;;;;^",
-    ".PPFFFFFFFFFFFFFFFFFF;;;;;;;yy;;M;;;;;;;;;;;;;w^",
-    "P..F................F;;;;M;;;;;;;;;;;;;;;;;;;;wP",
-    "PPbF................F;;;;M;;;;;;;;;;;;;;;;;;T;w^",
-    ".PTF................F;;;;;;;;;;;;;;;;;;;;;;;ybww",
-    "..PF................F;;;;;;;;;;T;;;;;;;;;;;;;;ww",
-    "P..F::::::::::::::::F;;;;;;;;;;~%~~%~;;;C::M;;w^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^",
+    "b;;;;;;by;y;;;;;;;;;D;;C::;;;;;;;;;;;;;;;;;y;;y;",
+    "T;;;M;;y;;;;y;;;MC;;;C;M::yC;;;M;;T;;M;;;;y;;;$;",
+    ".P;Mb;;;;;;;M;;D;;y;;;;;::T;;;;;C;;;;;;;;;;C;;;w",
+    "..;;;yyb;;;;;CM;;;;;;;;;::M;;;M;;b;;;;;;;;;;;;;^",
+    ".PPFFFFFFFFFFFFFFFFFF;;;::;;;;;;M;;;;;;;;;;;;;w^",
+    "P..F................F;;;::;;;;;;;;;;;;;;;;;;;;wP",
+    "PPbF................F;;;::;;;;;;;;;;;;;;;;;;T;w^",
+    ".PTF................F;;;::;;;;;;;;;;;;;;;;;;ybww",
+    "..PF................F;;;::;;;;;;;;;;;;;;;;;;;;ww",
+    "P..F::::::::::::::::F;;;::;;;;;~%~~%~;;;C::M;;w^",
     ".P;F,,,,::,,,,,,,,,,F;;;::;;yT~~~~~~~~~;;::;;;yw",
     "..;F,,,,::,fffff,,,,F;;;::;b;%~~~~~~~~~~;::;;;;;",
     ".;;F,,,,::,fffff,,,,F;;;::;;;~%~~~~~~~~~;::;;;;;",
@@ -59,14 +61,25 @@ REGION('2,0', {
     ".....;;;;;;;;;;;;;;.....:::;;;D;;;M;;C;;y;M;;;wb",
     ";.....;;$;;;;;;;M;.......::;;b;;;;;;;;;;;;;;;;ww"
   ],
+  clients: [
+    {"id":"thistle","n":"Old Mr. Thistle","x":5,"y":14,"need":1,"say":"It is small, but it is mine."},
+    {"id":"calloway","n":"Nurse Calloway","x":18,"y":14,"need":3,"say":"I sleep days. Quietly, please."},
+    {"id":"rosalind","n":"Rosalind","x":12,"y":35,"need":6,"say":"One notices every blade."},
+    {"id":"pemberton","n":"Colonel Pemberton","x":34,"y":35,"need":10,"say":"Straight lines. Parade standard."}
+  ],
+  drops: [["the wide meadow", 23, 32], ["the east meadow", 44, 21]],
   things: [
     {"t":"house","x":28,"y":16,"w":7,"h":4,"shop":"museum","roof":"#9b4dff","wall":"#f4eeff"},
     {"t":"board","x":38,"y":18},
     {"t":"heli","x":41,"y":8},
     {"t":"plot","id":"hall","name":"Larkspur Hall","price":42000,"about":"The grand estate. Enough lawn to lose a tractor in.","x":13,"y":20,"ax":3,"ay":6,"aw":18,"ah":14,"hx":4,"hy":8,"cx":10,"cy":9},
-    {"t":"npc","id":"rosalind","n":"Rosalind","x":26,"y":25,"look":{"seed":26,"pants":"#3f4a5a","skin":"#ffdcb8","hair":"#e8e0f0","shirt":"#ff7fb0","trim":"#fff","hat":["top","#33363f","#e0483f"]},"say":["One likes a tidy lawn.","The last gardener is still in there somewhere."],"missions":["biglawn"],"opts":[["How big is it?","Five hundred and seventy-six tiles, not counting the trees. It never stays short."]]}
+    {"t":"npc","id":"rosalind","n":"Rosalind","x":26,"y":25,"look":{"seed":26,"pants":"#3f4a5a","skin":"#ffdcb8","hair":"#e8e0f0","shirt":"#ff7fb0","trim":"#fff","hat":["top","#33363f","#e0483f"]},"say":["One likes a tidy lawn.","The last gardener is still in there somewhere."],"missions":["biglawn","glassgarden","ownroses","lastgardener"],"opts":[["How big is it?","Five hundred and seventy-six tiles, not counting the trees. It never stays short."]],"fr":{"bd":"06-02","loves":["cherry_jam","larkspur","moon_egg"],"likes":["Flowers","Food","Jewellery"],"hates":["Fish","Mine finds"],"day":["One does not garden. One supervises the weather.","The peacock has left me. I believe there is a hen in it.","I found a gazebo this morning. I had no idea we had a gazebo.","Do mind the lawn. It minds everybody else.","Tea at four. If one is late, one gets the green cup.","A rose is a rose. That one is a cabbage. I am having words with someone.","I was told the maze had a middle. I have decided not to worry."],"rain":"How very wet. One must simply be charming until it stops.","heart":["You may use the front gate. The side gate is for butchers and cousins.","It is an enormous house. I live in the kitchen. Please do not repeat that.","The last gardener was my friend, you know. I do not think he is lost in there. I think he was tired of being told.","I wrote and asked him to come for tea. Not to garden. For tea. I signed it “Rosie.” Nobody has called me that in years.","He is in the kitchen this minute, telling me I have ruined the roses. I have never been so happy. These are his shears. He says that you have the hands for them."],"letter":"The kitchen has made far too much. By “the kitchen,” one means oneself.","gift":{"cherry_jam":3,"larkspur":6}}},
+    {"t":"prop","m":"mon_glass","x":26,"y":7,"w":5,"h":4,"mon":"glassgarden"}
   ],
   missions: [
-    {"id":"biglawn","name":"The big lawn","giver":"rosalind","time":"1 to 2 hours","intro":"The garden party is coming and the lawn is a jungle. I will pay properly for a proper job.","steps":[{"do":"mow","n":500,"say":"Mow 500 tiles.","at":"2,0,24,34"},{"do":"mow","n":1500,"say":"Mow 1,500 more. Any lawn counts.","at":"2,0,24,34"},{"do":"gain","what":"lavender","n":25,"say":"Pick 25 lavender for the tables (Foraging level 18).","at":"2,0"},{"do":"bring","what":"lavender","n":25,"say":"Bring the lavender to Rosalind.","thanks":"Splendid. You may use the front gate."},{"do":"mow","n":2500,"say":"One last pass before the party: 2,500 tiles.","at":"2,0,24,34"}],"reward":{"coins":9000,"xp":{"lawn":15000},"items":{"top_hat":1}}}
+    {"id":"biglawn","name":"The big lawn","giver":"rosalind","time":"about 2 hours","h":1.97,"intro":"The garden party is coming and the lawn is a jungle. I will pay properly for a proper job.","steps":[{"do":"mow","n":500,"say":"Mow 500 tiles.","at":"2,0,24,34"},{"do":"mow","n":1500,"say":"Mow 1,500 more. Any lawn counts.","at":"2,0,24,34"},{"do":"gain","what":"lavender","n":25,"say":"Pick 25 lavender for the tables (Foraging level 18).","at":"2,0"},{"do":"bring","what":"lavender","n":25,"say":"Bring the lavender to Rosalind.","thanks":"Splendid. You may use the front gate."},{"do":"mow","n":2500,"say":"One last pass before the party: 2,500 tiles.","at":"2,0,24,34"}],"reward":{"coins":15000,"xp":{"lawn":28000},"items":{"top_hat":1}}},
+    {"id":"glassgarden","name":"The glass garden","giver":"rosalind","time":"about 13 hours","h":12.88,"hearts":5,"after":"lastgardener","lv":{"forage":66,"smithing":12,"mining":10,"craft":50,"farming":56,"wood":50},"mon":"glass","intro":"One is going to say something now, and one is going to say it quickly. I would like to grow oranges. Myself. With my own hands. In a very large glass house, with nobody watching.","steps":[{"do":"forage","what":"sand_dollar","n":800,"say":"Pick 800 sand dollars. They melt into the clearest glass."},{"do":"mow","n":6600,"say":"Mow 6,600 tiles of lawn."},{"do":"make","what":"iron_bar","n":800,"say":"Smelt 800 iron bars."},{"do":"make","what":"iron_plate","n":400,"say":"Forge 400 iron plates."},{"do":"make","what":"quartz","n":160,"say":"Cut 160 quartz."},{"do":"forage","what":"larkspur","n":750,"say":"Pick 750 larkspurs."},{"do":"client","n":20,"say":"Mow 20 lawns for customers."},{"do":"make","what":"compost","n":160,"say":"Make 160 compost."},{"do":"harvest","what":"orange","n":550,"say":"Pick 550 oranges for the pips."},{"do":"bug","n":300,"say":"Catch 300 bugs. The bees will need company."},{"do":"haggle","n":30,"say":"Talk 30 prices round in Gullhaven Market."},{"do":"make","what":"cherry_plank","n":500,"say":"Saw 500 cherry planks."},{"do":"bring","what":"orange","n":40,"say":"Bring 40 oranges to Rosalind."},{"do":"talk","what":"rosalind","n":1,"say":"Go back to Rosalind.","opt":"They are only small","thanks":"They are green, they are the size of marbles, and they are mine. I have dirt under my nails. I have dirt under ALL of them. Look! LOOK!"}],"reward":{"coins":2300000,"xp":{"lawn":670000,"forage":460000,"farming":300000,"smithing":130000},"items":{"small_glass_garden":1}},"done":"A glass house stands in Larkspur Meadows. The Lady of the house is usually in it, on her knees, singing."},
+    {"id":"ownroses","name":"One’s roses","giver":"rosalind","time":"about 4 hours","h":4.08,"hearts":2,"lv":{"forage":66},"intro":"My roses came fourth. FOURTH. Behind a man named Derek. I do not wish to win. I only wish Derek to be moved.","steps":[{"do":"make","what":"compost","n":11,"say":"Make 11 compost."},{"do":"mow","n":2100,"say":"Mow 2,100 tiles of lawn."},{"do":"forage","what":"iris","n":210,"say":"Pick 210 iris."},{"do":"forage","what":"poppy","n":300,"say":"Pick 300 poppies."},{"do":"bug","n":140,"say":"Catch 140 bugs."},{"do":"client","n":6,"say":"Mow 6 lawns for customers."},{"do":"forage","what":"marigold","n":130,"say":"Pick 130 marigolds."},{"do":"tend","n":12,"say":"Water 12 gardens on Neighbor Key."},{"do":"forage","what":"larkspur","n":190,"say":"Pick 190 larkspurs."},{"do":"auction","n":6,"say":"Win 6 lots at the auction."},{"do":"bring","what":"compost","n":10,"say":"Bring 10 compost to Rosalind."},{"do":"talk","what":"rosalind","n":1,"say":"Go back to Rosalind.","opt":"Derek was moved","thanks":"He was. To tears. He walked up to my roses, and he took off his hat. It seems that he does it all for his mother. She is ninety. I gave him a cutting. I gave him all of the cuttings. I do not know what came over one."}],"reward":{"coins":87000,"xp":{"lawn":50000,"forage":44000},"items":{"top_hat":1}},"done":"Second place. Derek’s mother won."},
+    {"id":"lastgardener","name":"The last gardener","giver":"rosalind","time":"about 4½ hours","h":4.27,"hearts":4,"after":"ownroses","lv":{"forage":66,"cooking":42,"farming":40,"eggs":32},"intro":"He is in there. In the maze. One hears clipping. I have left out sandwiches, and they have gone, and the plate has come back clean, with a flower on it. I think that it might be time to go in.","steps":[{"do":"mow","n":2100,"say":"Mow 2,100 tiles of lawn."},{"do":"dig","n":130,"say":"Dig up 130 red X marks."},{"do":"client","n":5,"say":"Mow 5 lawns for customers."},{"do":"chart","n":8,"say":"Chart 8 constellations at Aurora Station."},{"do":"forage","what":"tulip","n":300,"say":"Pick 300 tulips."},{"do":"make","what":"cherry_jam","n":11,"say":"Cook 11 cherry jam."},{"do":"bug","n":120,"say":"Catch 120 bugs."},{"do":"stones","n":8,"say":"Play back a tune of 8 notes at the singing stones."},{"do":"forage","what":"larkspur","n":160,"say":"Pick 160 larkspurs."},{"do":"make","what":"croissant","n":20,"say":"Bake 20 croissants."},{"do":"bring","what":"cherry_jam","n":8,"say":"Bring 8 cherry jam to Rosalind."},{"do":"talk","what":"rosalind","n":1,"say":"Go back to Rosalind.","opt":"What did he say?","thanks":"He said, “I got to the middle in 1988, and there is a bench. It is ever so nice. I kept meaning to come out.” So I sat down. We have been sitting there all afternoon. One had no idea that there was a bench."}],"reward":{"coins":410000,"xp":{"forage":140000,"lawn":120000,"rocket":36000},"items":{"bonsai":1}},"done":"The maze has a middle. It has room for two."}
   ]
 });
