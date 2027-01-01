@@ -1,0 +1,26 @@
+name: Something is broken
+description: A bug, a crash, or something that looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: doing
+    attributes:
+      label: What were you doing?
+      description: Where in the world, and what you had just tapped.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "In the game: Menu, Help, Report a problem, Copy the details. Paste them here."
+      render: text
+  - type: textarea
+    id: picture
+    attributes:
+      label: A picture, if you have one

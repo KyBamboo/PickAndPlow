@@ -54,15 +54,15 @@ REGION('-1,2', {
     "^^BgggBggggTWggB::::::ug:::::TWggggggggggggggOg^",
     "^^bggggggBgBTg::::::gOggWi::::ggggggggguggggWB^^",
     "^^guTgTBOggg:::::ggggggyggBg::::gggggggggBgggg^^",
-    "^^Bggggggggg:::gTByggguBg$Bgg:::ggggggBggguBgO^^",
-    "^^jgTggggggggggbggggggTBOTggBgggggggggTTWgOgDg^^",
-    "^^WgDggBggTggggubggWOgguOggggWggggggggWWOWTTBb^^",
-    "^^gTgWgTWBgOgguWgBWg$gTTggggBgggggggWBggTTuggg^^",
-    "^^^gggggggggWggbgTgTWOWggTTggggggggggWgWBTgTggg^",
-    "^^^gggggggOgggggggWWWgOgggygggggggggygggBWggggg^",
-    "^^gOgOggTTWgWOBjgg^^WgWTOgggg^^^^^g$g^^gBBW^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    "^^Bggggggggg:::gTByggguBg$Bg::::ggggggBggguBgO^^",
+    "^^jgTggggggggggbggggggTBOTgg:::gggggggTTWgOgDg^^",
+    "^^WgDggBggTggggubggWOgguOgggg::gggggggWWOWTTBb^^",
+    "^^gTgWgTWBgOgguWgBWg$gTTggggB::gggggWBggTTuggg^^",
+    "^^^gggggggggWggbgTgTWOWggTTgg::ggggggWgWBTgTggg^",
+    "^^^gggggggOgggggggWWWgOgggygg::gggggygggBWggggg^",
+    "^^gOgOggTTWgWOBjgg^^WgWTOgggg::^^^g$g^^gBBW^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^"
   ],
   drops: [["the glowing glade", 38, 14], ["the lantern path", 22, 30]],
   things: [
@@ -81,6 +81,7 @@ REGION('-1,2', {
     {"t":"stove","x":16,"y":22},
     {"t":"board","x":30,"y":23},
     {"t":"heli","x":39,"y":25.5},
+    {"t":"sign","x":32,"y":43,"text":"South: Crowfoot Valley. Mind the raccoons."},
     {"t":"sign","x":44,"y":23,"text":"Lanternwood. It is always evening here. Nobody remembers why. Nobody minds."},
     {"t":"npc","id":"wick","n":"Lampkeeper Wick","x":27,"y":28,"look":{"seed":67,"skin":"#f0c090","hair":"#d8d8e8","shirt":"#6a4fd0","trim":"#ffc860","pants":"#33363f","hat":["point","#34508f","#ffc860"]},"say":["They come to the light. So do I, really.","Slowly. Slower than that. Now."],"missions":["firstnet","bugbook","mothmoney","nightshift","lanterns"],"opts":[["How do I catch one?","Get a net from my counter. Then walk up and swing. The better you forage, the less they notice you."],["Where are the others?","Lanternwood has seven. The rest live out in the world: meadows, marshes, the downs, the jungle, the gulch and the tall trees."],["Why is it always evening?","My great-aunt lost her glasses at sunset and asked it to wait. It is a very polite forest."]],"fr":{"bd":"10-29","loves":["glowcap","lantern_moth","beeswax_candle"],"likes":["Bugs","Mushrooms","Honey"],"hates":["Bars","Fish"],"day":["Walk like you are carrying soup. That is the whole art of it.","One landed on my nose and slept there. I did not blink for an hour.","The lamps are lit at dusk. It is always dusk. You see my difficulty.","They do not want the light. They want the moon and are being brave about it.","I have named them all Gerald. It saves time.","If you hear something large and soft bump into something, that was me.","A fern waved at me. I waved back. It was wind. I am not embarrassed."],"rain":"They hide under the parasols when it rains. So do I. It is crowded.","heart":["You have quiet feet. That is the nicest thing I say to people.","My great-aunt never found her glasses. I found them. They were on her head. I never told her.","If the sun ever does set here, I will not know what to do with my evenings.","One of the Geralds follows you. You did not know? He has excellent taste.","I followed the map once, all of it. It goes round in a circle and ends at my own back door. You keep it. You might turn left."],"letter":"These glow for about a week. Put them where you trip over things.","gift":{"glowcap":8,"beeswax_candle":3}}}
   ],

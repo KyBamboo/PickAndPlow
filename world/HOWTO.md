@@ -47,7 +47,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 
 ## Music
 
-`music: "pine"` sets the tune and the background sounds. Choose from `green farm pine meadow snow peaks marsh bay desert cross rail rapids gantry city harbor summit falls downs aurora ember lantern jungle fair deep hollow west`. Leave it out for `green`.
+`music: "pine"` sets the tune and the background sounds. Choose from `green farm pine meadow snow peaks marsh bay desert cross rail rapids gantry city harbor summit wind falls downs aurora ember lantern jungle fair deep hollow west`. Leave it out for `green`.
 
 ## How busy the place is
 
@@ -80,7 +80,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 | `plot` | `id`, `name`, `price`, `about`, area `ax ay aw ah`, house `hx hy`, coop `cx cy` |
 | `sign`, `statue` | `text`; a sign with `open: "cross"` shows the crossing scoreboard |
 | `prop` | `m` model, size `w` `h`, turn `a`, `col`. Models: `x_steam x_diesel x_bullet x_coach x_box x_hop x_tank x_cab x_cart x_snowmo wtower igloo penguin tent b_canoe x_snowman x_flagp x_usflag x_windmill x_balloon x_dish2 x_mast x_volcano x_bigfall x_bigshroom x_totem x_ferris x_carousel x_tent x_pop x_radar x_scale x_turbine x_gtrunk x_treehouse x_mesa x_wagon x_pylon`. `walk: 1` makes a penguin waddle |
-| `spot` | something to do: `id` is `sled mill fold scope forge moth stones hop gopher bottle strike prize chair giant dino pan`, with size `w` `h`. `giant` also takes `k`: `pine`, `oak` or `first`. `stones` needs five `prop`s with `m: "x_sstone"` and `i` 0 to 4 around it, as in `r_1_3.js` |
+| `spot` | something to do: `id` is `sled mill fold scope forge moth stones hop gopher bottle strike prize chair giant dino pan factory scare air`, with size `w` `h`. `giant` also takes `k`: `pine`, `oak` or `first`. `stones` needs five `prop`s with `m: "x_sstone"` and `i` 0 to 4 around it, as in `r_1_3.js` |
 | `smelter`, `anvil`, `stove`, `bench`, `board`, `chest`, `well` | none |
 
 ## Crossings
@@ -211,6 +211,8 @@ Each step is `{ do, what, n, say }`. `say` is what the player reads. `at: "2,1,1
 | `recover`, `onspot`, `cleandata` | payload id: `mail duck cloud seeds dust dough aurora net eye crystal flame kite comet`, or leave out. `onspot` is inside the ring, `cleandata` is 80% of the data or better |
 | `catch` | a satellite caught in the space net; leave out |
 | `sled`, `medal` | sled run: `nursery_slope the_long_white skyhook_drop`, or leave out. `medal` is a gold time |
+| `defend`, `shoo` | `defend` is a cleared level of Defend the Crops, any or one such as `l30`; `shoo` is a thief sent home: `rabbit raccoon crow mole goat`, or leave out |
+| `airrace`, `airgold`, `ring` | `airrace` is a medal in an air race, any or one such as `a3`; `airgold` is a gold one; `ring` counts rings flown through, leave out |
 | `herd`, `sheep` | leave out; `herd` is a finished trial, `sheep` counts sheep |
 | `chart`, `bug`, `bigfish` | item id, or leave out |
 | `stones` | leave out; `n` is how many notes in a row |
