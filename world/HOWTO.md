@@ -47,7 +47,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 
 ## Music
 
-`music: "pine"` sets the tune and the background sounds. Choose from `green farm pine meadow snow peaks marsh bay desert cross rail rapids gantry city harbor summit wind falls downs aurora ember lantern jungle fair deep hollow west`. Leave it out for `green`.
+`music: "pine"` sets the tune and the background sounds. Choose from `green farm pine meadow snow peaks marsh bay desert cross rail rapids gantry city harbor summit wind sunny falls downs aurora ember lantern jungle fair deep hollow west`. Leave it out for `green`.
 
 ## How busy the place is
 
@@ -60,7 +60,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 | `fish` | what bites: `river sea marsh ice falls`, or `gold` for a creek you pan (add `pan: 1`) |
 | `bugs: ["Ladybird", "Paper wasp"]` | which bugs live here. The names are in the `BUGS` list in `index.html` |
 | `chat: ["again again again"]` | things the computer players say here |
-| `dusk: 1` | always evening. `dusk: 2` is always night |
+| `dusk: 1` | always evening. `dusk: 2` is always night, `dusk: 3` is always early morning |
 | `aurora: 1` | northern lights |
 | `creek: 1` | the water here does not reach the sea, so rockets land on the ground |
 | `falls: 1` | the salmon jump every five minutes |
@@ -80,7 +80,7 @@ The player needs "what is next to me", which is a position question. The unix ti
 | `plot` | `id`, `name`, `price`, `about`, area `ax ay aw ah`, house `hx hy`, coop `cx cy` |
 | `sign`, `statue` | `text`; a sign with `open: "cross"` shows the crossing scoreboard |
 | `prop` | `m` model, size `w` `h`, turn `a`, `col`. Models: `x_steam x_diesel x_bullet x_coach x_box x_hop x_tank x_cab x_cart x_snowmo wtower igloo penguin tent b_canoe x_snowman x_flagp x_usflag x_windmill x_balloon x_dish2 x_mast x_volcano x_bigfall x_bigshroom x_totem x_ferris x_carousel x_tent x_pop x_radar x_scale x_turbine x_gtrunk x_treehouse x_mesa x_wagon x_pylon`. `walk: 1` makes a penguin waddle |
-| `spot` | something to do: `id` is `sled mill fold scope forge moth stones hop gopher bottle strike prize chair giant dino pan factory scare air`, with size `w` `h`. `giant` also takes `k`: `pine`, `oak` or `first`. `stones` needs five `prop`s with `m: "x_sstone"` and `i` 0 to 4 around it, as in `r_1_3.js` |
+| `spot` | something to do: `id` is `sled mill fold scope forge moth stones hop gopher bottle strike prize chair giant dino pan factory scare air cafe`, with size `w` `h`. `giant` also takes `k`: `pine`, `oak` or `first`. `stones` needs five `prop`s with `m: "x_sstone"` and `i` 0 to 4 around it, as in `r_1_3.js` |
 | `smelter`, `anvil`, `stove`, `bench`, `board`, `chest`, `well` | none |
 
 ## Crossings
@@ -213,6 +213,7 @@ Each step is `{ do, what, n, say }`. `say` is what the player reads. `at: "2,1,1
 | `sled`, `medal` | sled run: `nursery_slope the_long_white skyhook_drop`, or leave out. `medal` is a gold time |
 | `defend`, `shoo` | `defend` is a cleared level of Defend the Crops, any or one such as `l30`; `shoo` is a thief sent home: `rabbit raccoon crow mole goat`, or leave out |
 | `airrace`, `airgold`, `ring` | `airrace` is a medal in an air race, any or one such as `a3`; `airgold` is a gold one; `ring` counts rings flown through, leave out |
+| `breakfast`, `dish`, `rush` | `breakfast` is a person served at the breakfast place; `dish` is a dish served: `egg toast coffee bacon cake juice tom hash waffle omel`; `rush` is a breakfast rush survived |
 | `herd`, `sheep` | leave out; `herd` is a finished trial, `sheep` counts sheep |
 | `chart`, `bug`, `bigfish` | item id, or leave out |
 | `stones` | leave out; `n` is how many notes in a row |

@@ -10,6 +10,8 @@ A bright 3D top-down adventure you play in a browser on a phone, tablet or PC. M
 
 ![An air race at Tailwind Field, straight through the barn](air.png)
 
+![The kitchen at Sunnyside on a busy morning](breakfast.png)
+
 ![Whirligig Pier](pier.png)
 
 ![Gullhaven Market](city.png)
@@ -26,7 +28,7 @@ A bright 3D top-down adventure you play in a browser on a phone, tablet or PC. M
 - 17 kinds of rock, 9 kinds of tree, 30 fish, 39 crops, 10 fruit trees and 22 bugs.
 - Pickaxe, axe, fishing rod, hoe, watering can and sickle each have six levels. The best pickaxe costs 20 million coins, or a lot of starmetal.
 - Four mines to climb down, 65 floors in all, dug fresh every day. One of the ore carts has no brakes.
-- 985 items, and each one has a shape of its own.
+- 989 items, and each one has a shape of its own.
 
 **Cut land for people in a hurry**
 - 320 people want their land cut. Five ask at a time, each with a clock, and time to spare earns a tip.
@@ -35,6 +37,7 @@ A bright 3D top-down adventure you play in a browser on a phone, tablet or PC. M
 - Your tractor has a grade from 1 to 16, and every one of its 48 upgrades counts. In anything tougher than its grade it crawls, the gauge flashes, and the tank is dry in seconds.
 
 **Defend the crops**
+- Sunnyside is a breakfast place, and you are the cook. Ten dishes, a griddle, and people who tell their friends if you are fast. Walk away and they slowly drift off.
 - Tailwind Field is a grass runway with twelve air races. Fly through the rings, ride the white wind, go right through a barn, and beat three other pilots. One thumb is enough.
 - Crowfoot Valley has twelve farms, one path in and far too many raccoons. Put helpers beside the path and scare the thieves off. 120 levels, and no two share a road.
 - Five kinds of thief: crows fly over, rabbits come in packs, moles dig underneath, goats are stubborn, and raccoons are raccoons. Stop one on its way out and the crop goes back in the ground. Nobody gets hurt.
@@ -48,16 +51,16 @@ A bright 3D top-down adventure you play in a browser on a phone, tablet or PC. M
 
 **Make a home**
 - Buy land and fill it: a house, a coop, goats, beehives, a greenhouse, a duck pond, an orchard.
-- Walk inside and furnish it: 118 pieces, wallpaper, floors, a cat or a dog, and 65 trophies to win and put on show.
+- Walk inside and furnish it: 118 pieces, wallpaper, floors, a cat or a dog, and 67 trophies to win and put on show.
 
 **Meet people**
-- 44 people with ten hearts each, a birthday, favorite presents and something new to say every day.
-- 198 missions, from five minutes to more than a day of play. Fourteen of them raise a landmark that stays standing.
+- 45 people with ten hearts each, a birthday, favorite presents and something new to say every day.
+- 202 missions, from five minutes to more than a day of play. Fourteen of them raise a landmark that stays standing.
 - A new festival every Monday, 18 in all.
 - Fourteen computer players who race you, trade with you, join your crew and have homes of their own on Neighbor Key. They live all over the world, so some towns are busy, some meadows are quiet, and nobody rushes in when you arrive.
 
 **Get around**
-- 32 places, each with something you can only do there: sled runs, sheep trials, a telescope, a pier with a prize booth, giant trees, stones that sing.
+- 33 places, each with something you can only do there: sled runs, sheep trials, a telescope, a pier with a prize booth, giant trees, stones that sing.
 - Five crossings, from a highway to a lava field. Six boats and four boat races. Your own helicopter and plane.
 - Rocket Hop, a cabinet game: tap to fire, fly through the gaps from the launch yard up into space, and beat the other players' scores.
 - Gullhaven, a city with market stalls to haggle at, live auctions, ships to fill and parcels to deliver.
@@ -101,7 +104,11 @@ A bright 3D top-down adventure you play in a browser on a phone, tablet or PC. M
 
 ## Privacy
 
-No account, no ads, no tracking. Saves, names and what you type to the computer players stay on your device, and the page loads nothing from anywhere else. The site is hosted by GitHub, which sees a visit the way any web host does.
+No account and no ads. Saves, names and what you type to the computer players stay on your device.
+
+pickandplow.com counts visits with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/): the page, the site that sent you, your country, your kind of browser and device, and how fast the game loaded. It uses no cookies. The counter loads only on pickandplow.com, so a copy you run yourself loads nothing from anywhere else.
+
+The site is hosted by GitHub, which sees a visit the way any web host does.
 
 ## Something wrong?
 

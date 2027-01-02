@@ -58,12 +58,12 @@ REGION('-2,1', {
     "^^^dKKdd$dddd66dKKdddbdK::::::::::6d6ddd6dddddyd",
     "^^^dKdddKddy3ddK^dddydK6Kdd3::::::::::ddSdddddKb",
     "^^^ddKdd6d6dddd$dd63dddddddddddGd:::::dddddd6ddd",
-    "^^^dKddd3d6Sddddd6dddddddd$ddKKdKddddndaddddddad",
-    "^^^ddSdK$$a6dadKdKadKdddddd$ydddddddKddaddddbddd",
-    "^^^Kdd6KKd36$^^^ddd^^^^^^^^^^daddddd^^^^dddd^^^d",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    "^^^dKddd3d6Sddddd6dddddddd$ddKKdKd::dndaddddddad",
+    "^^^ddSdK$$a6dadKdKadKdddddd$yddddd::dddaddddbddd",
+    "^^^Kdd6KKd36$^^^ddd^^^^^^^^^^daddd::d^^^dddd^^^d",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^"
   ],
   drops: [["the red flats", 28, 42], ["the high mesa", 30, 5]],
   things: [
@@ -84,6 +84,7 @@ REGION('-2,1', {
     {"t":"stove","x":14,"y":27},
     {"t":"well","x":21,"y":26},
     {"t":"heli","x":39,"y":27},
+    {"t":"sign","x":37,"y":42,"text":"South: Sunnyside. Breakfast is on. Probably."},
     {"t":"sign","x":45,"y":23,"text":"Dusty Gulch. Population: some."},
     {"t":"npc","id":"nan","n":"Nugget Nan","x":18,"y":28,"look":{"seed":72,"skin":"#f0c090","hair":"#e8e0d8","shirt":"#c8503f","trim":"#ffc81f","pants":"#5a6f9a","hat":["brim","#9a6236","#ffc81f"]},"say":["Swirl. Do not shake. Ladies and gentlemen, she is shaking it.","I found the big one in sixty-two. Dropped it in sixty-two."],"missions":["pandust","motherlode","bootfull","sixtytwo","pansang"],"opts":[["How do I pan?","Walk up to the creek where it glitters and dip. Dust first. Then flakes. Then, if you know your rock, nuggets."],["Is it all gold?","Some of it is fool’s gold. Do not feel bad. I have a whole boot of it."]],"fr":{"bd":"07-04","loves":["gold_flake","pancakes","prickly_pear"],"likes":["Panned gold","Food","Gems"],"hates":["Star charts","Flowers"],"day":["Ninety percent of gold is standing in cold water being optimistic.","My knees can tell the weather. My elbows can tell the time. I am a very useful woman in a crisis.","I had three husbands and one good pan. Still got the pan.","That creek has moved eleven feet since I got here. I consider it rude.","You want to know the secret? Swirl. You want to know the other secret? There is not one.","Fool’s gold buys fool’s bacon. I have had it. It is mostly bacon.","The big one had a dent like a thumb. I would know it anywhere. I would know it in the dark."],"rain":"Creek is up! Grab a pan! Forget your boots! Mine floated off in seventy-one!","heart":["I showed you where I pan on Sundays. I have shot men for less. I have not. But I have looked at them.","I did not drop it, you know. In sixty-two. I gave it to a girl on the train who needed it more. I say dropped.","She wrote, last spring. She has a bakery and four grandchildren. I read it to the creek.","I am not looking for gold anymore. I just like how you have to pay attention.","I found it again. Same nugget. Thumb and all. I have put it back in the water, so you can have a turn."],"letter":"First flakes of the week go to a friend. That is the law. I made it up, but it is the law.","gift":{"gold_flake":8,"pancakes":4}}},
     {"t":"npc","id":"lou","n":"Sheriff Lou","x":27,"y":16,"look":{"seed":73,"skin":"#8d5a3a","hair":"#1f1a1a","shirt":"#3f5a8a","trim":"#ffc81f","pants":"#5a4a3a","hat":["brim","#c89a5e","#ffc81f"]},"say":["Nothing has happened here for a hundred million years. I aim to keep it that way.","That there is my deputy. He is mostly ribs."],"missions":["deputy","goosefile","lawandorder"],"opts":[["What is that skeleton?","My deputy. We are missing most of him. Dig where the red crosses are and bring me what does not look like a rock."],["Is there trouble in town?","There was a goose. It has been dealt with. It has a hat now."]],"fr":{"bd":"10-13","loves":["dino_jaw","hot_cocoa","sheriff_hat"],"likes":["Dinosaur bones","Fossils","Food"],"hates":["Bugs","Mushrooms"],"day":["Quiet. Just how I like it. Too quiet. Just how I do not.","I polish the badge, he polishes nothing. He is mostly ribs.","Someone stole a pie. It came back. With a slice missing and a note that said sorry. Case closed.","Law of the Gulch, number one: hats off at the bank. Number two: see number one.","I wrote myself a ticket last week. I had it coming.","That goose has a lawyer now.","Nobody has ever escaped my jail. Nobody has ever been in it. A perfect record."],"rain":"Rain in the Gulch. Write down the date. No, use a waterproof pencil.","heart":["I have crossed your name off the list. There was a list. It had the goose and you.","I am not really from the west. I am from a town with a very good library. The hat came first.","I talk to him, evenings. My deputy. He is a good listener. No eardrums.","If anything ever does happen here, I would want you standing about where you are standing.","Raise your right hand. The other right. There. Badge is yours. He would have voted for you. He has no arms, but he would."],"letter":"Evidence locker was full. You are doing the law a favor.","gift":{"amber_fly":1,"hot_cocoa":2}}}
